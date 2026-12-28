@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <actionCalls>
+        <name>Process</name>
+        <label>Process registration</label>
+        <locationX>176</locationX>
+        <locationY>335</locationY>
+        <actionName>GTM_RegistrationService</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>runId</name>
+            <value><elementReference>$Record.Id</elementReference></value>
+        </inputParameters>
+    </actionCalls>
+    <description>Received 상태의 유입 건을 동의·필수값·중복·라우팅 검사 후 Campaign Member와 후속 Task로 처리한다.</description>
+    <interviewLabel>GTM Registration Intake {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GTM Registration Intake</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Process</targetReference></connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Received</stringValue></value>
+        </filters>
+        <object>GTM_Integration_Run__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

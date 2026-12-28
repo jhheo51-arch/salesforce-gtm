@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>유형</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Completion</fullName><default>true</default><label>Completion</label></value>
+            <value><fullName>Help_Request</fullName><default>false</default><label>Help_Request</label></value>
+            <value><fullName>Feedback</fullName><default>false</default><label>Feedback</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

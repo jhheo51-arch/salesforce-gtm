@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-28",
+  "environment": "Slack developer sandbox + Salesforce Developer Edition (synthetic data only)",
+  "workflow": "GTM Mission Submit (link trigger -> form -> Run a Flow: GTM_Submit_Mission)",
+  "channel": "#ai-learning-challenge (private, 1 member)",
+  "message": "GTM PoC 테스트: 미션 제출 (합성 데이터만) + workflow link",
+  "input": { "missionKey": "GTM-W2", "submissionType": "Completion", "content": "Synthetic test: discovery notes for a fictional account." },
+  "slackActivityLog": [ { "time": "20:39 KST", "status": "Completed" }, { "time": "20:41 KST", "status": "Completed" } ],
+  "salesforceReadback": {
+    "recordsWithChannelSlack": 1,
+    "record": { "name": "LS-0001", "mission": "GTM-W2", "type": "Completion", "status": "Submitted", "channel": "Slack", "participantProfile": "system administrator", "createdDateUtc": "2026-12-28T11:39:52Z" }
+  },
+  "notVerified": [ "Help_Request and Feedback from Slack", "scheduled mission announcement", "completion or confirmation message back to Slack", "a second Salesforce user as participant", "Employee Agent in Slack" ]
+}

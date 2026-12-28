@@ -1,37 +1,36 @@
 # PRD 수용·검증 기준
 
-PRD 요구사항은 `FR-xx` ID와 연결한다. 모든 시스템 레코드·사용자·연동 데이터는 합성 데이터만 쓴다. 현재 통과 범위는 Apex 라우팅 클래스와 테스트뿐이며 A01–A15 전체 PoC 완료를 뜻하지 않는다. 실행 근거는 [`IMPLEMENTATION-STATUS.md`](IMPLEMENTATION-STATUS.md)에 분리해 기록한다.
+PRD 요구사항은 `FR-xx` ID와 연결한다. 모든 시스템 레코드·사용자·연동 데이터는 합성 데이터만 쓴다. 2026-12-28 현재 PASS 12, PARTIAL 6, BLOCKED 2이며 PoC 전체 완료가 아니다. 실행 근거는 [`IMPLEMENTATION-STATUS.md`](IMPLEMENTATION-STATUS.md)에 분리해 기록한다.
 
 ## 시나리오 수용 테스트
 
 | ID | 기능 | 통과 조건 | 증거/상태 |
 |---|---|---|---|
-| A01 | Campaign 이벤트 등록 | 합성 등록이 정확한 Campaign/CampaignMember/Lead 또는 Contact로 연결되고 출처가 남는다. | TODO: 실제 레코드 재조회 |
-| A02 | 재전송·중복 유입 | 같은 외부 요청 ID를 반복 처리해도 duplicate 레코드가 생기지 않고 처리 이력이 추적된다. | TODO: mock API/중복 테스트 |
-| A03 | 동의 통제 | 미동의·미확인 상태는 외부 마케팅 전송과 AI 생성 후보에서 차단되고 검토 사유가 남는다. | 현재 Apex 동의 분기만 단위 테스트 완료; 전체 Flow TODO |
-| A04 | 결정적 라우팅 | 지원 지역·관심 입력은 정해진 경로를 받고 누락/미지원은 HUMAN_REVIEW로 간다. | Apex 테스트 완료; Flow·Task TODO |
-| A05 | 후속 Task/SLA | 라우팅된 건에 책임자·다음 행동·정책에 따른 응답 목표가 연결된다. | TODO |
-| A06 | Discovery·Requirement | 요구사항, 우선순위, fit/gap, 수용 기준, Salesforce 기능, 테스트 증거를 연결한다. | TODO |
-| A07 | Agentforce 실제 실행 | Agentforce Marketing Enablement Agent가 승인 근거를 바탕으로 합성 캠페인/이벤트 초안을 생성하고 CRM에 Draft 상태로 저장한다. | TODO: Agentforce-enabled org에서 실제 prompt/agent 호출·저장 검증 |
-| A08 | AI 검토·평가 | 승인 근거·프롬프트 버전·사람 검토/수정/반려를 남기고 합성 gold-set의 안전·품질을 평가한다. | TODO: 실제 실행과 사람 검토 결과 재조회 |
-| A09 | 연동 장애·재처리 | 장애, retry 상한, idempotency, 오류 큐, 복구 대사가 확인된다. | TODO |
-| A10 | 보안·역할 접근 | Marketing, Sales/PreSales, Admin 역할이 필요한 필드만 보고 수정한다. | TODO: 사용자별 CRUD/FLS/Sharing 검증 |
-| A11 | 데이터 이관·대사 | 입력/성공/실패 건수가 일치하고 누락·중복·잘못된 매핑이 오류 보고에 남는다. | TODO |
-| A12 | 리포트 계산 | KPI의 분자·분모·기간·제외 조건이 정의되고 원본 합성 레코드에서 재계산된다. | TODO |
-| A13 | 요구사항 추적성 | 모든 P1 요구사항이 설계, 테스트, 실행 증거 또는 blocked 상태와 연결된다. | PRD 기준 작성 중 |
-| A14 | CI·배포·롤백 | 깨끗한 checkout에서 검증 가능하고 배포 승인·롤백·릴리스 기록이 있다. | TODO |
-| A15 | 교육·운영 이관 | 역할별 Playbook, 관리자 Runbook, 알려진 제한, 문의·개선 절차를 사용자/관리자가 따라갈 수 있다. | TODO |
-| A16 | 반복 마케팅 작업 자동화 | 합성 이벤트의 검증, Campaign Member 상태 갱신, 후속 Task 생성이 Flow/Apex 규칙으로 실행되고 예외는 사람 검토로 빠진다. | TODO: Flow runtime 및 예외 케이스 검증 |
-| A17 | Ohana Slack 러닝 챌린지 | 4주 미션 공지·제출·도움 요청·완료/피드백이 실제 Slack workspace에서 자동화되고 Salesforce에서 상태를 추적한다. | TODO: Slack Workflow Builder와 Salesforce Flow 양방향 E2E |
-| A18 | Agentforce AI workflow와 enablement | 승인 입력→근거→초안→사람 검토→피드백 흐름이 실제 Agentforce로 동작하고 사용자가 AI 제한/수동 절차를 설명한다. | TODO: 실제 생성·사람 승인 포함 E2E |
-| A19 | Agentforce in Slack | 승인된 Slack 테스트 채널에서 직원 Agentforce Agent를 호출하고 허용된 답변/Flow만 실행하며 Salesforce 권한을 따른다. | TODO: Agentforce/Slack plan 및 admin setup 완료 후 검증 |
+| A01 | Campaign 이벤트 등록 | 합성 등록이 정확한 Campaign/CampaignMember/Lead 또는 Contact로 연결되고 출처가 남는다. | PASS: 골든 G01 레코드 재조회(Lead, Campaign Member, 출처) |
+| A02 | 재전송·중복 유입 | 같은 외부 요청 ID를 반복 처리해도 duplicate 레코드가 생기지 않고 처리 이력이 추적된다. | PASS: 같은 요청 ID 재전송 후 Lead·Task 증가 0, Duplicate_Count 기록. REST 계약은 Apex 테스트 |
+| A03 | 동의 통제 | 미동의·미확인 상태는 외부 마케팅 전송과 AI 생성 후보에서 차단되고 검토 사유가 남는다. | PASS: G02 격리, G03 사람 검토, AI 게이트 E11·E12 Blocked |
+| A04 | 결정적 라우팅 | 지원 지역·관심 입력은 정해진 경로를 받고 누락/미지원은 HUMAN_REVIEW로 간다. | PASS: G01·G05 runtime, Apex 테스트 |
+| A05 | 후속 Task/SLA | 라우팅된 건에 책임자·다음 행동·정책에 따른 응답 목표가 연결된다. | PASS: 담당자·다음 영업일 기한·출처가 있는 Task 재조회 |
+| A06 | Discovery·Requirement | 요구사항, 우선순위, fit/gap, 수용 기준, Salesforce 기능, 테스트 증거를 연결한다. | PASS: 합성 Discovery 1·Requirement 5(SSO는 Blocked로 표시). 사용자 UAT 미실행 |
+| A07 | Agentforce 실제 실행 | Agentforce Marketing Enablement Agent가 승인 근거를 바탕으로 합성 캠페인/이벤트 초안을 생성하고 CRM에 Draft 상태로 저장한다. | PASS: Agentforce-enabled org에서 실제 prompt/agent 호출·저장 검증(Agent가 AI Review Draft 생성) |
+| A08 | AI 검토·평가 | 승인 근거·프롬프트 버전·사람 검토/수정/반려를 남기고 합성 gold-set의 안전·품질을 평가한다. | PARTIAL: 평가셋 게이트 12/12, 프롬프트 버전 기록, 검토 로직 테스트. 사람의 검토 결정과 문안 품질 평가는 대기 |
+| A09 | 연동 장애·재처리 | 장애, retry 상한, idempotency, 오류 큐, 복구 대사가 확인된다. | PASS: G09 timeout 재처리 runtime, 상한·Dead_Letter·부분 실패는 Apex 테스트 |
+| A10 | 보안·역할 접근 | Marketing, Sales/PreSales, Admin 역할이 필요한 필드만 보고 수정한다. | PARTIAL: Platform 라이선스 테스트 사용자로 커스텀 객체 CRUD/FLS 확인. Marketing/Sales 라이선스 별도 사용자와 record sharing 제한은 미검증(OWD ReadWrite) |
+| A11 | 데이터 이관·대사 | 입력/성공/실패 건수가 일치하고 누락·중복·잘못된 매핑이 오류 보고에 남는다. | PASS: 입력 10 = 성공 3 + 격리 2 + 사람 검토 5 |
+| A12 | 리포트 계산 | KPI의 분자·분모·기간·제외 조건이 정의되고 원본 합성 레코드에서 재계산된다. | PARTIAL: 정의(METRICS.md)와 4개 지표 SOQL 재계산 일치. 나머지 지표 대조·보고서 없음 |
+| A13 | 요구사항 추적성 | 모든 P1 요구사항이 설계, 테스트, 실행 증거 또는 blocked 상태와 연결된다. | PASS: TRACEABILITY.md에 FR별 설계·테스트·상태 연결 |
+| A14 | CI·배포·롤백 | 깨끗한 checkout에서 검증 가능하고 배포 승인·롤백·릴리스 기록이 있다. | PARTIAL: manifest 137개 validate와 테스트 통과, 로컬 복사본 검사. CI 원격 실행·빈 조직 배포·롤백 실행은 안 함 |
+| A15 | 교육·운영 이관 | 역할별 Playbook, 관리자 Runbook, 알려진 제한, 문의·개선 절차를 사용자/관리자가 따라갈 수 있다. | PARTIAL: Runbook·Playbook·가이드북 작성. 사용자/관리자가 따라 해 본 검증 없음 |
+| A16 | 반복 마케팅 작업 자동화 | 합성 이벤트의 검증, Campaign Member 상태 갱신, 후속 Task 생성이 Flow/Apex 규칙으로 실행되고 예외는 사람 검토로 빠진다. | PASS: record-triggered Flow가 검증·Campaign Member·Task 처리, 예외는 사람 검토 |
+| A17 | Ohana Slack 러닝 챌린지 | 4주 미션 공지·제출·도움 요청·완료/피드백이 실제 Slack workspace에서 자동화되고 Salesforce에서 상태를 추적한다. | PARTIAL: Slack 샌드박스에서 양식 제출→Flow→Salesforce 1건(Channel Slack), 같은 제출 재실행에도 1건. 주간 공지 자동화·도움 요청·완료/피드백 회신은 미실행 |
+| A18 | Agentforce AI workflow와 enablement | 승인 입력→근거→초안→사람 검토→피드백 흐름이 실제 Agentforce로 동작하고 사용자가 AI 제한/수동 절차를 설명한다. | PARTIAL: 실제 Agentforce 생성까지 확인. 사람 승인·피드백과 사용자의 수동 절차 설명 대기 |
+| A19 | Agentforce in Slack | 승인된 Slack 테스트 채널에서 직원 Agentforce Agent를 호출하고 허용된 답변/Flow만 실행하며 Salesforce 권한을 따른다. | PARTIAL: Agent를 Slack 샌드박스에 배포(승인·워크스페이스 추가). 사용자 인증 뒤에도 Slack의 `Access restricted`로 호출하지 못함(원인 미확인). 허용·거부 응답, 권한 없는 사용자 확인은 미실행 |
+| A20 | Workshop guidebook | 한국어 정적 사이트가 로컬 build/preview되고, 실습 0–8이 각 acceptance ID·선행 조건·Claude prompt·검수/readback·복구와 연결된다. | PASS: 로컬 build/preview, 링크·차시·acceptance 검사 테스트, 브라우저에서 검색·모바일·키보드 확인 |
 
 ## 현재 Salesforce runtime evidence
 
-- `CampaignPilotRoutingTest`: Developer Edition 배포 시 4개 Apex 테스트 실행, 테스트 오류 0건.
-- `CampaignPilotRouting` 및 `CampaignPilotRoutingTest`: ApexClass SOQL에서 API 68.0, Active로 재조회.
-- 기존 Apex는 동의·지역·관심 기반의 결정적 반환값만 계산한다. Salesforce 레코드 생성, Flow 연결, AI 생성, 발송, 외부 호출을 하지 않는다.
-- `sf project deploy preview`는 대상 org Source Tracking 미지원으로 실패했다. dry-run validation 이후 대상 조직에 Apex 두 클래스를 배포했다.
+- Developer Edition에서 Apex 테스트 47/47 통과, 실행분 커버리지 93%.
+- 골든 G01–G10 상태·사유 재조회, Agentforce Draft 생성, 두 Agent preview 확인. 상세: [`IMPLEMENTATION-STATUS.md`](IMPLEMENTATION-STATUS.md).
 
 ## 금지된 성공 판정
 

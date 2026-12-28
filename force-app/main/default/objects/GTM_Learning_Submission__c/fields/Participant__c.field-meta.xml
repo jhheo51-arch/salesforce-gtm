@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participant__c</fullName>
+    <label>참여자</label>
+    <type>Lookup</type>
+    <referenceTo>User</referenceTo>
+    <relationshipName>GTM_Submissions</relationshipName>
+    <relationshipLabel>GTM Submissions</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

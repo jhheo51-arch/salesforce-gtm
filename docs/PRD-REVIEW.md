@@ -1,7 +1,7 @@
-# PRD v1.2 Desk Review
+# PRD v1.3 Desk Review
 
 **검토일:** 2026-12-28  
-**검토 대상:** `PRD.md` v1.2  
+**검토 대상:** `PRD.md` v1.3  
 **방식:** 실제 고객 인터뷰가 아닌, 공고·기존 포트폴리오·엔터프라이즈 납품 관점으로 만든 역할별 desk review. 실제 사용자/구매자 검증으로 표현하지 않는다.
 
 ## 검토 페르소나
@@ -28,6 +28,7 @@
 | MVP Build-readiness 재검토 | 가상 고객 상황은 설명됐지만 첫 구현의 데이터 경계와 끝에서 끝까지의 검수 입력이 아직 넓음. | 가상 고객을 국내 B2B workflow automation SaaS로 고정하고, 웨비나 참석자 유입에서 Discovery/Requirement 테스트 근거까지 단일 vertical slice와 G01–G12 golden case를 정의. P0 최소 객체와 AI 조건부 범위를 구분. | golden case는 합성 계약이다. 실제 사용자 인터뷰, 라이선스 가용성, 기준선은 여전히 미확인. |
 | AI Adoption & Enablement 보강 | AI workflow만으로는 공고의 사내 enablement, Slack 학습 챌린지, 반복 마케팅 자동화가 가시적으로 증명되지 않음. | P0 Flow 자동화(등록검사·Campaign Member 상태·후속 Task), 4주 Ohana 기반 Slack 챌린지(P1 설계), 실제 Slack 연동(P2), AI workflow의 근거·사람 검토·fallback을 요구사항으로 추가. | Slack workspace/권한과 AI 제품 라이선스 확인 전 live 연동·생성은 미검증. |
 | 사용자 요구 반영 v1.2 | 사용자는 Agentforce 생성과 Slack 자동화를 아이디어/문서만이 아니라 실제 프로젝트 결과물로 원함. | Agentforce Marketing Agent·Slack의 Employee Agent·Salesforce Flow Slack actions·Slack Workflow Builder 4주 챌린지를 모두 P0 실제 E2E 인수 범위로 승격하고 별도 실행 계약을 추가. | 현재 org에서 Agentforce 비활성 상태. Developer Edition entitlement/add-on, Slack plan/workspace/admin 승인 확보 전에는 BLOCKED. 기능을 구현했다고 주장할 수 없음. |
+| Workshop Learner/Enablement Designer | 문서만 나열하면 사용자가 Claude와 Salesforce에서 어느 순서로 무엇을 만들고 어떻게 검증할지 모름. | 0–8 차시, 앞 단계 산출물, 복사 가능한 고유 Claude prompts, 중간 계획 검토, 실제 결과 readback, 트러블슈팅·완료 상태를 포함하는 한국어 정적 guidebook을 P0로 정의. | 화면 구현과 차시별 실습은 아직 없음. 프롬프트는 현재 구현된 metadata와 acceptance에 맞춰 작성/갱신해야 함. |
 
 ## v1.1 보완 후 체크
 
@@ -42,9 +43,10 @@
 - [x] AI 생성을 P0 전제에서 제거하고 라이선스/보안 검토 뒤 조건부로 분리함.
 - [x] 반복 마케팅 업무 Flow 자동화, Ohana 기반 러닝 챌린지, Slack 연동 게이트, AI workflow 운영을 범위에 반영함.
 - [x] 사용자 요청에 따라 Agentforce 실제 생성 및 Slack 양방향 자동화를 선택 옵션이 아닌 최종 PoC 인수 조건으로 확정함.
+- [x] 워크숍형 학습 사이트를 P0로 추가하고 페이지 템플릿·차시 구조·실제 runtime evidence 조건을 정의함.
 - [ ] 실제 고객/현업 인터뷰로 문제 가설·페르소나·현재 지표를 검증함.
 - [ ] Developer Edition에서 각 기능과 제품 권한을 확인하고 최종 기술 설계를 확정함.
 
 ## 결론
 
-v1.2는 **합성 데이터 기반 P0 목표 범위와 Agentforce/Slack의 실제 완료 기준을 정한 요구사항**이다. 다만 구현은 아직 완료되지 않았고, 현재 org의 Agentforce 비활성 및 Slack workspace/plan/admin 상태를 해결해야 한다. 리뷰는 모의 desk review이며 “시장 검증 완료” 또는 “고객 승인”이 아니다.
+v1.3은 **합성 데이터 기반 P0 목표 범위, Agentforce/Slack 실연동 기준, 학습자가 직접 따라 할 가이드북 인수 조건을 정한 요구사항**이다. 구현은 아직 완료되지 않았고, 현재 org의 Agentforce 비활성 및 Slack workspace/plan/admin 상태를 해결해야 한다. 리뷰는 모의 desk review이며 “시장 검증 완료” 또는 “고객 승인”이 아니다.

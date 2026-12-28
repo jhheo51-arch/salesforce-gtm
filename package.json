@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:contract": "node --test tests/local-contract.test.mjs"
+    "test": "node --test tests/local-contract.test.mjs tests/guidebook.test.mjs",
+    "test:contract": "node --test tests/local-contract.test.mjs",
+    "test:guidebook": "node --test tests/guidebook.test.mjs",
+    "guidebook:build": "node guidebook/build.mjs",
+    "guidebook:preview": "node guidebook/build.mjs && node guidebook/serve.mjs"
   }
 }

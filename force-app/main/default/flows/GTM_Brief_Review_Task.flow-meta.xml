@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <description>AI 초안이 Draft로 생성되면 2일 기한의 내부 검토 Task를 만든다.</description>
+    <formulas>
+        <name>dueDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 2</expression>
+    </formulas>
+    <interviewLabel>GTM Review Task {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GTM Brief Review Task</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Review_Task</name>
+        <label>Create review task</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <inputAssignments><field>ActivityDate</field><value><elementReference>dueDate</elementReference></value></inputAssignments>
+        <inputAssignments><field>Description</field><value><stringValue>승인 근거·주장·톤·동의를 확인한 뒤 수정/승인/반려하세요. 외부 발송은 자동화하지 않습니다.</stringValue></value></inputAssignments>
+        <inputAssignments><field>OwnerId</field><value><elementReference>$User.Id</elementReference></value></inputAssignments>
+        <inputAssignments><field>Subject</field><value><stringValue>GTM AI 초안 검토</stringValue></value></inputAssignments>
+        <inputAssignments><field>WhatId</field><value><elementReference>$Record.Id</elementReference></value></inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Create_Review_Task</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Draft</stringValue></value>
+        </filters>
+        <object>GTM_AI_Review__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

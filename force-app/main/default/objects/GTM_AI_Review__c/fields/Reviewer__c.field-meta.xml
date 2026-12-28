@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reviewer__c</fullName>
+    <label>검토자</label>
+    <type>Lookup</type>
+    <referenceTo>User</referenceTo>
+    <relationshipName>GTM_Reviews</relationshipName>
+    <relationshipLabel>GTM Reviews</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

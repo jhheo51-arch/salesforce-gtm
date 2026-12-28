@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campaign__c</fullName>
+    <label>유입 캠페인</label>
+    <type>Lookup</type>
+    <referenceTo>Campaign</referenceTo>
+    <relationshipName>GTM_Discoveries</relationshipName>
+    <relationshipLabel>GTM Discoveries</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

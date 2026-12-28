@@ -2,6 +2,8 @@
 
 이 문서는 프로젝트에서 Agentforce 생성과 Slack 자동화를 실제 완료 기능으로 만들기 위한 타깃 설계/인수 기준이다. 현재 Developer Edition에서 기능이 활성화됐다는 뜻은 아니다. 실제 org/workspace 설정과 테스트 증거가 생길 때까지 상태는 `NOT BUILT` 또는 `BLOCKED`로 기록한다.
 
+> 2026-12-28 갱신: Agentforce 구간은 실제 조직에서 실행했고 Slack 구간은 BLOCKED다. 현재 상태는 [`IMPLEMENTATION-STATUS.md`](IMPLEMENTATION-STATUS.md)가 기준이며, 아래는 목표 계약이다. 실제 구현은 `Marketing_Asset__c` 없이 `GTM_AI_Review__c`에 초안을 저장한다.
+
 ## 목표 데모
 
 1. Marketing Ops가 승인 제품 근거·대상·목적이 입력된 합성 `Marketing_Brief__c`를 연다.
@@ -25,7 +27,7 @@
 
 ## 반드시 확보할 실행 조건
 
-- 현재 연결된 Developer Edition의 Agentforce Vibes 화면에는 Agentforce 비활성이 기록돼 있다. 해당 org의 실제 AI 기능은 다시 확인해야 한다. 이 조직에 관련 라이선스가 없으면 기존 Aurora 데이터/앱에 손대지 말고 전용 Agentforce-enabled Developer Edition을 사용한다.
+- 이전에 Agentforce Vibes 화면의 비활성이 기록됐으나, 2026-12-28 같은 org에서 Agent 게시와 모델 호출을 확인했다. 이 조직에 관련 라이선스가 없으면 기존 Aurora 데이터/앱에 손대지 말고 전용 Agentforce-enabled Developer Edition을 사용한다.
 - Agentforce Developer Edition은 Salesforce가 별도로 제공하지만 Agentforce/Data Cloud 설정과 생성 요청 한도가 있다. Agentforce Slack 연결은 Agentforce/Einstein 설정, Slack 연결, 관련 agent entitlement와 사용자 권한을 요구할 수 있다.
 - Salesforce는 Slack Guided Setup을 Developer Edition에서 제공한다. 연결은 Salesforce 관리자 승인과 Slack Workspace 관리자 승인 후에만 활성화한다.
 - Slack Workflow Builder는 Slack 유료 플랜에서 제공된다. Salesforce help 문서상 Agentforce Employee Agent의 Slack 배포에는 Pro/Business+ 또는 Enterprise 워크스페이스가 필요하다. 실제 시점의 구독/기능은 설정 시점에 재확인한다.

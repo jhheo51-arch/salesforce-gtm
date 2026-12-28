@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Evidence_Approved__c</fullName>
+    <label>근거 승인됨</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+</CustomField>

@@ -7,14 +7,14 @@ checked: 2026-12-28
 ---
 ## 무엇을 배우나
 
-미션 공지 → 제출·도움 요청 → Salesforce 기록 → 완료 공유의 왕복을 만든다. 참조 구현은 주간 공지 첫 발송, 제출과 도움 요청의 Salesforce 기록을 확인했고, 도움 해결·완료 공유가 남았다.
+미션 공지 → 제출·도움 요청 → Salesforce 기록 → 완료 공유의 왕복을 만든다. 참조 구현은 주간 공지 첫 발송, 제출과 도움 요청의 Salesforce 기록을 확인했고, 피드백 기록까지 확인했고, Slack에서의 도움 해결과 완료 공유가 남았다.
 
 ## 완료 결과
 
 - (확인됨) Workflow Builder 예약 공지의 첫 발송
 - (대기) 리마인더
 - (확인됨) Workflow Builder 폼 → Salesforce Flow 실행, 같은 제출 재실행에도 1건
-- (준비됨) `GTM_Submit_Mission` Flow, 미션 4건, 중복 방지 키
+- (준비됨) `GTM_Submit_Mission`·`GTM_Resolve_Help` Flow, 미션 4건, 중복 방지 키
 
 ## 사전 조건
 
@@ -59,7 +59,7 @@ SELECT Mission__r.Mission_Key__c, Type__c, Channel__c, Request_Key__c FROM GTM_L
 
 ## 기대 결과와 증거
 
-실행 2회 `Completed`, Salesforce 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). [공지 증거](repo:docs/evidence/slack-weekly-announce.json). 관련 인수 기준: A17(PARTIAL).
+실행 2회 `Completed`, Salesforce 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). [공지 증거](repo:docs/evidence/slack-weekly-announce.json). [피드백 증거](repo:docs/evidence/slack-help-feedback.json). 관련 인수 기준: A17(PARTIAL).
 
 ## 문제 해결/복구
 
@@ -71,4 +71,5 @@ SELECT Mission__r.Mission_Key__c, Type__c, Channel__c, Request_Key__c FROM GTM_L
 - [!] 공지→응답→추적 왕복
 - [x] Salesforce 수신 Flow와 Apex 테스트
 - [x] 도움 요청을 Slack에서 확인
-- [ ] 도움 해결·피드백을 Slack에서 확인
+- [x] 피드백을 Slack에서 확인
+- [ ] 도움 해결을 Slack에서 확인

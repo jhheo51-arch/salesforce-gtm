@@ -4,6 +4,10 @@
         <apexClass>GTM_MissionService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>GTM_HelpService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <fieldPermissions>
         <editable>false</editable>
         <field>GTM_Marketing_Brief__c.Objective__c</field>
@@ -312,6 +316,10 @@
     <flowAccesses>
         <enabled>true</enabled>
         <flow>GTM_Submit_Mission</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>GTM_Resolve_Help</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>

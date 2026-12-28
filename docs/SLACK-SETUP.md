@@ -36,6 +36,10 @@
 5. 먼저 Salesforce 설정의 `연결된 앱 OAuth 사용`에서 `Slack` 앱을 `설치`한다(Trailhead의 첫 단계). 다음으로 새 Agentforce 빌더에서 `GTM Employee Assistant`의 새 버전을 만들고 연결에 Slack을 추가한 뒤 저장·커밋·활성화한다(Agent Script의 `connection slack:`). 대상 사용자에게 `GTM_Agent_Employee` 권한 세트를 준다.
 6. Slack 조직 관리의 Salesforce → Agentforce에서 Agent를 검토해 허용하고 워크스페이스에 추가한다. 요청 권한은 "AI Agent로 동작", "메시지 발송·@mention 응답"이었다.
 
+도움 해결(아직 Slack 워크플로 없음): 제출 번호(`LS-0000`)와 답변을 받는 양식 → `Run a Flow`(`GTM_Resolve_Help`: `submissionNumber`, `feedback`) → 결과 `message`를 채널에 게시한다. 열린 도움 요청만 해결되고, 연락처로 보이는 답변은 거절한다.
+
+완료 회신(아직 없음): `GTM Mission Submit`의 `Run a Flow` 뒤에 결과 `message`를 제출자에게 보내는 단계를 추가한다.
+
 실행 사용자: Workflow의 Salesforce 단계는 연결한 Salesforce 사용자 권한으로 기록된다. 이 경우 `Participant__c`가 제출자가 아니라 연결 사용자가 될 수 있으므로, 사용자 매핑을 확인한 뒤 A17을 판정한다.
 
 ## 검증 (A17·A19)

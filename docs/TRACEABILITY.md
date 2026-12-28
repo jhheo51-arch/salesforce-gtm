@@ -13,7 +13,7 @@ PASS/PARTIAL/BLOCKED의 판정 근거는 `ACCEPTANCE.md`, 실행 기록은 `IMPL
 | FR-07 접근 | 권한 세트, 사용자 모드 | GTM_MetricsAccessTest, 권한 CSV | A10 | PARTIAL |
 | FR-08 데이터·대사 | data/synthetic, 데이터 사전 | 골든 10건 대사 | A11 | PASS |
 | FR-09 지표 | METRICS.md, GTM_MetricsService | kpi.json | A12 | PARTIAL |
-| FR-10 반복 검증 | manifest, npm test, ci.yml | validate 성공, CI 원격 미실행 | A14 | PARTIAL |
+| FR-10 반복 검증 | manifest, npm test, ci.yml | validate 성공, CI는 Node 검사만 실행 | A14 | PARTIAL |
 | FR-11 브리프→자산 요청 | Marketing_Brief, AI_Review | DraftService·ReviewService 테스트 | A07, A08 | PARTIAL |
 | FR-12 오류·재처리 | Integration_Run, retry | g09, g12 | A09 | PASS |
 | FR-13 대시보드·Playbook | Playbook, Runbook (대시보드 없음) | 문서 | A15 | PARTIAL |

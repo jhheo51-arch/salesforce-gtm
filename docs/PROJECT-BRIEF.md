@@ -36,4 +36,4 @@
 
 ## PRD와 상태
 
-제품 요구사항·데이터·보안·측정·게이트는 [`PRD.md`](PRD.md), persona desk review는 [`PRD-REVIEW.md`](PRD-REVIEW.md), 현재 실제 Salesforce 실행 증거는 [`IMPLEMENTATION-STATUS.md`](IMPLEMENTATION-STATUS.md)에 기록한다. 현재 라우팅 Apex 두 클래스 외에는 end-to-end Salesforce 기능이 완료되지 않았다.
+제품 요구사항·데이터·보안·측정·게이트는 [`PRD.md`](PRD.md), persona desk review는 [`PRD-REVIEW.md`](PRD-REVIEW.md), 현재 실제 Salesforce 실행 증거는 [`IMPLEMENTATION-STATUS.md`](IMPLEMENTATION-STATUS.md)에 기록한다. 구현 범위와 인수 현황은 [`ACCEPTANCE.md`](ACCEPTANCE.md)를 기준으로 한다.

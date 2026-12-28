@@ -68,4 +68,4 @@ node scripts/kpi.mjs -o gtm-dev
 - [ ] A17 Slack 챌린지 (제출·도움 요청·해결·피드백·완료 회신 확인, 2회차 공지 남음)
 - [ ] A19 Slack의 Agent (답변·거절 확인, 권한 없는 사용자는 남음)
 - [ ] 운영자가 직접 Runbook 수행 (A15)
-- [x] CI 원격 실행
+- [x] CI 원격 실행 (Node 검사만, Apex 제외)

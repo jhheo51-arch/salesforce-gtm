@@ -7,7 +7,21 @@
 
 ![워크숍 가이드북 첫 화면](docs/images/guidebook-overview.png)
 
-[무엇을 만드나](#무엇을-만드나) · [커리큘럼](#커리큘럼) · [완성 화면](#완성-화면) · [시작하기](#시작하기) · [확인한 것과 남은 것](#확인한-것과-남은-것)
+[1분 요약](#1분-요약) · [완성 화면](#완성-화면) · [문제를 어떻게 풀었나](#문제를-어떻게-풀었나) · [커리큘럼](#커리큘럼) · [시작하기](#시작하기) · [확인한 것과 남은 것](#확인한-것과-남은-것)
+
+## 1분 요약
+
+- **문제:** 마케팅에서 모은 관심 고객이 영업·프리세일즈로 넘어갈 때 동의·중복 확인과 후속 조치가 끊기고, 새 AI 도구는 교육 없이는 정착하지 않습니다.
+- **만든 것:** 등록 → 검사 → 인계를 Flow/Apex로 자동화하고, Agentforce는 사람이 검토할 초안만 만들게 했습니다. 학습 챌린지는 Slack에서 제출하면 Salesforce에 기록됩니다.
+- **판정 방식:** 인수 기준 20개를 먼저 정하고, 실제 조직에서 레코드와 메시지를 다시 조회한 것만 PASS로 적었습니다. 20개 중 12개 통과, 8개는 일부만 확인했습니다.
+
+| 직무에서 요구하는 일 | 이 저장소의 근거 | 아직 못 한 것 |
+|---|---|---|
+| AI 도구 평가 | [안전 게이트 평가셋 12건](docs/evidence/gold-set-result.json) | 문안 품질의 사람 평가 |
+| 교육(Enablement) 설계 | [차시형 가이드북](guidebook/content/index.md), [4주 챌린지](docs/ENABLEMENT-PLAYBOOK.md) | 실제 참여자 대상 진행 |
+| Slack Workflow Builder·Salesforce Flow | [Slack 설정과 실행 증거](docs/SLACK-SETUP.md) | 여러 사용자 환경 |
+| 반복 업무 자동화 | [등록 처리 Flow/Apex](docs/IMPLEMENTATION-STATUS.md), 합성 10건 실행 | 운영 데이터 |
+| 사용·생산성 측정 | [KPI 정의](docs/METRICS.md), 4개 지표 재계산 일치 | 기준선이 없어 시간 절감은 측정하지 않음 |
 
 ## 무엇을 만드나
 
@@ -25,26 +39,6 @@ flowchart LR
 ```
 
 AI의 경계는 분명합니다. Agentforce는 승인된 근거로 **초안만** 만들고, 동의·리드 판정·담당자·가격·승인·외부 발송은 결정하지 않습니다.
-
-## 커리큘럼
-
-| 차시 | 만들 것 | 참조 구현 상태 |
-|---|---|---|
-| [0. 워크숍 개요](guidebook/content/00-overview.md) | 시나리오와 성공 기준 | `IN PROGRESS` |
-| [1. 환경과 안전한 조직](guidebook/content/01-environment.md) | 라이선스 점검, `GTM_` 접두어 격리 | `VERIFIED` |
-| [2. 합성 CRM 데이터 모델](guidebook/content/02-data-model.md) | 객체·필드·권한 세트 | `VERIFIED` |
-| [3. 마케팅 인계 Flow/Apex](guidebook/content/03-flow-apex.md) | 동의·중복 검사와 예외 처리 | `IN PROGRESS` |
-| [4. Agentforce 마케팅 초안](guidebook/content/04-agentforce.md) | 근거 기반 초안과 사람 승인 | `IN PROGRESS` |
-| [5. Slack 연결과 자동화](guidebook/content/05-slack.md) | 주간 공지, 제출, 도움 해결 | `IN PROGRESS` |
-| [6. Slack의 직원 Agent](guidebook/content/06-employee-agent.md) | 답변·거절·확인 후 기록 | `IN PROGRESS` |
-| [7. PreSales Discovery와 제안](guidebook/content/07-presales.md) | 요구사항 추적과 데모 | `IN PROGRESS` |
-| [8. E2E 시연과 인계](guidebook/content/08-handover.md) | 인수 결과와 Runbook | `IN PROGRESS` |
-
-4주 러닝 챌린지로 묶으면 1주(차시 1–2) 안전한 조직과 AI 입력 경계, 2주(3–4) 자동화와 초안 검토, 3주(5–6) Slack과 직원 Agent, 4주(7–8) PreSales 캡스톤과 회고입니다. 참여는 자발적이며 인사평가와 분리합니다.
-
-각 차시는 `무엇을 배우나 → 사전 조건 → 안전 경계 → 따라 하기 → Claude 실행 프롬프트 → 검증 → 문제 해결` 순서이고, 프롬프트는 바로 복사해 쓸 수 있습니다.
-
-![차시 화면의 복사용 명령과 Claude 실행 프롬프트](docs/images/guidebook-exercise.png)
 
 ## 완성 화면
 
@@ -72,6 +66,39 @@ AI의 경계는 분명합니다. Agentforce는 승인된 근거로 **초안만**
 
 ![제출자에게 온 접수 DM](docs/images/slack-completion-reply.png)
 
+## 문제를 어떻게 풀었나
+
+| 겪은 문제 | 원인을 좁힌 방법 | 조치 |
+|---|---|---|
+| Agent가 "초안이 준비됐다"고 답했지만 레코드가 없었다 | 답변 문장이 아니라 SOQL로 확인 | 라우터 구조를 단일 진입점으로 바꿔 레코드 생성 확인 |
+| Slack의 Salesforce 단계가 `Connect your external account`에서 멈췄다 | 재연결 후에도 게시 버전에 반영되지 않는 것을 확인 | 단계를 지우고 같은 매핑으로 다시 만들어 게시 |
+| 같은 제출이 두 번 들어올 수 있다 | Slack에서 같은 제출을 2회 실행 | 요청 키로 중복을 막아 레코드 1건 유지 |
+| AI에 동의 없는 대상·연락처·지시 무시 문구가 들어올 수 있다 | 평가셋을 먼저 작성 | 모델 호출 전에 차단(12건 중 8건은 호출하지 않음) |
+
+## 만든 방식
+
+요구사항([PRD](docs/PRD.md))·[인수 기준](docs/ACCEPTANCE.md)·[작업 규칙](CLAUDE.md)을 문서로 두고, 구현은 AI 코딩 도구(Claude Code)와 함께 했습니다. 계정 로그인, Slack 연결 승인, 워크플로 게시 같은 외부에 영향이 있는 작업은 사람이 승인한 뒤 실행했습니다.
+
+## 커리큘럼
+
+| 차시 | 만들 것 | 참조 구현 상태 |
+|---|---|---|
+| [0. 워크숍 개요](guidebook/content/00-overview.md) | 시나리오와 성공 기준 | `IN PROGRESS` |
+| [1. 환경과 안전한 조직](guidebook/content/01-environment.md) | 라이선스 점검, `GTM_` 접두어 격리 | `VERIFIED` |
+| [2. 합성 CRM 데이터 모델](guidebook/content/02-data-model.md) | 객체·필드·권한 세트 | `VERIFIED` |
+| [3. 마케팅 인계 Flow/Apex](guidebook/content/03-flow-apex.md) | 동의·중복 검사와 예외 처리 | `IN PROGRESS` |
+| [4. Agentforce 마케팅 초안](guidebook/content/04-agentforce.md) | 근거 기반 초안과 사람 승인 | `IN PROGRESS` |
+| [5. Slack 연결과 자동화](guidebook/content/05-slack.md) | 주간 공지, 제출, 도움 해결 | `IN PROGRESS` |
+| [6. Slack의 직원 Agent](guidebook/content/06-employee-agent.md) | 답변·거절·확인 후 기록 | `IN PROGRESS` |
+| [7. PreSales Discovery와 제안](guidebook/content/07-presales.md) | 요구사항 추적과 데모 | `IN PROGRESS` |
+| [8. E2E 시연과 인계](guidebook/content/08-handover.md) | 인수 결과와 Runbook | `IN PROGRESS` |
+
+4주 러닝 챌린지로 묶으면 1주(차시 1–2) 안전한 조직과 AI 입력 경계, 2주(3–4) 자동화와 초안 검토, 3주(5–6) Slack과 직원 Agent, 4주(7–8) PreSales 캡스톤과 회고입니다. 참여는 자발적이며 인사평가와 분리합니다.
+
+각 차시는 `무엇을 배우나 → 사전 조건 → 안전 경계 → 따라 하기 → Claude 실행 프롬프트 → 검증 → 문제 해결` 순서이고, 프롬프트는 바로 복사해 쓸 수 있습니다.
+
+![차시 화면의 복사용 명령과 Claude 실행 프롬프트](docs/images/guidebook-exercise.png)
+
 ## 시작하기
 
 요구: Node 18+, Salesforce CLI, Agentforce를 쓸 수 있는 Developer Edition. Slack 차시는 Workflow Builder가 되는 워크스페이스(무료 개발자 샌드박스 가능)가 필요합니다.
@@ -98,6 +125,7 @@ npm test
 | 확인 | Slack 주간 공지 첫 발송, 제출·도움 요청·도움 해결·피드백 기록, 완료 DM |
 | 남음 | 2회차 주간 공지, 권한 없는 사용자의 Agent 접근 확인 |
 | 남음(사람 작업) | AI 초안 검토, UAT, 별도 사용자 권한 확인 |
+| 코드 한계 | 대부분의 Apex가 객체·필드 권한을 코드에서 강제하지 않음(`with sharing`만), CI는 Apex를 실행하지 않음 |
 
 상세 증거는 [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md), 인수 결과는 [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md), 요구사항은 [`docs/PRD.md`](docs/PRD.md)를 봅니다.
 

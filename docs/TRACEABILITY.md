@@ -21,6 +21,6 @@ PASS/PARTIAL/BLOCKED의 판정 근거는 `ACCEPTANCE.md`, 실행 기록은 `IMPL
 | FR-15 Slack 자동화 | SLACK-SETUP.md | Slack 제출 1경로 (evidence/slack-workflow-run.json), 예약 공지 (evidence/slack-weekly-announce.json) | A17 | PARTIAL |
 | FR-16 AI 평가 | ai-gold-set.json | 게이트 12/12, 품질 평가 대기 | A08 | PARTIAL |
 | FR-17 Flow 반복 업무 | GTM_Registration_Intake, GTM_Brief_Review_Task | 골든, 테스트 | A16 | PASS |
-| FR-18 Slack 러닝 챌린지 | 미션 객체·Flow (Salesforce 쪽만) | Agent 제출 1건, Slack 제출 1건 | A17 | PARTIAL |
+| FR-18 Slack 러닝 챌린지 | 미션 객체, `GTM_Submit_Mission`, `GTM_Resolve_Help`, Slack 워크플로 | Slack 제출·도움 요청·피드백 기록, 도움 해결은 Apex 테스트만 | A17 | PARTIAL |
 | FR-19 Slack의 Employee Agent | GTM_Employee_Assistant | Salesforce preview, Slack 채널 호출 | A19 | PARTIAL |
 | FR-20 가이드북 | guidebook/ | guidebook.test.mjs, 브라우저 확인 | A20 | PASS |

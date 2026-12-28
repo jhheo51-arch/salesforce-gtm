@@ -158,16 +158,16 @@ const grouped = (parts) => {
 };
 
 const classAccess = {
-  GTM_Marketing: ['GTM_RegistrationService', 'GTM_DraftService', 'GTM_ReviewService', 'GTM_MissionService', 'GTM_MetricsService', 'CampaignPilotRouting'],
-  GTM_PreSales: ['GTM_MissionService'],
-  GTM_Admin: ['GTM_RegistrationService', 'GTM_DraftService', 'GTM_ReviewService', 'GTM_MissionService', 'GTM_MetricsService', 'CampaignPilotRouting'],
-  GTM_Learner: ['GTM_MissionService'],
+  GTM_Marketing: ['GTM_RegistrationService', 'GTM_DraftService', 'GTM_ReviewService', 'GTM_MissionService', 'GTM_HelpService', 'GTM_MetricsService', 'CampaignPilotRouting'],
+  GTM_PreSales: ['GTM_MissionService', 'GTM_HelpService'],
+  GTM_Admin: ['GTM_RegistrationService', 'GTM_DraftService', 'GTM_ReviewService', 'GTM_MissionService', 'GTM_HelpService', 'GTM_MetricsService', 'CampaignPilotRouting'],
+  GTM_Learner: ['GTM_MissionService', 'GTM_HelpService'],
 };
 const flowAccess = {
-  GTM_Marketing: ['GTM_Submit_Mission', 'GTM_Generate_Event_Draft', 'GTM_Review_Draft', 'GTM_Mission_Form'],
-  GTM_PreSales: ['GTM_Submit_Mission', 'GTM_Mission_Form'],
-  GTM_Admin: ['GTM_Submit_Mission', 'GTM_Generate_Event_Draft', 'GTM_Review_Draft', 'GTM_Mission_Form'],
-  GTM_Learner: ['GTM_Submit_Mission', 'GTM_Mission_Form'],
+  GTM_Marketing: ['GTM_Submit_Mission', 'GTM_Resolve_Help', 'GTM_Generate_Event_Draft', 'GTM_Review_Draft', 'GTM_Mission_Form'],
+  GTM_PreSales: ['GTM_Submit_Mission', 'GTM_Resolve_Help', 'GTM_Mission_Form'],
+  GTM_Admin: ['GTM_Submit_Mission', 'GTM_Resolve_Help', 'GTM_Generate_Event_Draft', 'GTM_Review_Draft', 'GTM_Mission_Form'],
+  GTM_Learner: ['GTM_Submit_Mission', 'GTM_Resolve_Help', 'GTM_Mission_Form'],
 };
 
 // Agent가 게시되기 전에는 참조할 수 없으므로 별도 패키지(post-publish)로 나눈다.

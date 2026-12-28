@@ -55,7 +55,7 @@ sf project deploy start -o gtm-dev -x manifest/package.xml -l RunSpecifiedTests 
 
 ## 기대 결과와 증거
 
-manifest 137개 구성 요소 검증 성공, [권한 재조회 CSV](repo:docs/evidence/object-permissions.csv), [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A10.
+manifest 140개 구성 요소 검증 성공, [권한 재조회 CSV](repo:docs/evidence/object-permissions.csv), [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A10.
 
 ## 문제 해결/복구
 

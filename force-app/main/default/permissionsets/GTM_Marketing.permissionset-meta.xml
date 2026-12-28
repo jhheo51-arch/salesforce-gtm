@@ -17,6 +17,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>GTM_HelpService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>GTM_MetricsService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -437,6 +441,10 @@
     <flowAccesses>
         <enabled>true</enabled>
         <flow>GTM_Submit_Mission</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>GTM_Resolve_Help</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>

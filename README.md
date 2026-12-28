@@ -3,7 +3,7 @@
 **프로젝트 유형:** Salesforce 기반 B2B 엔터프라이즈 CRM 혁신 캡스톤 + SI 제안/납품 증거 패키지  
 **PRD:** [`docs/PRD.md`](docs/PRD.md) v1.3  
 **PRD desk review:** [`docs/PRD-REVIEW.md`](docs/PRD-REVIEW.md)  
-**현재 증명된 구현:** CRM 데이터 모델, 동의·중복·예외 처리 Flow/Apex, Agentforce 초안·직원 Agent를 실제 Developer Edition에서 실행. Apex 47/47.  
+**현재 증명된 구현:** CRM 데이터 모델, 동의·중복·예외 처리 Flow/Apex, Agentforce 초안·직원 Agent를 실제 Developer Edition에서 실행. Apex 51/51.  
 **전체 상태:** 인수 PASS 12 · PARTIAL 8 · BLOCKED 0. Slack은 미션 제출 경로만 확인했고 PoC 전체 완료가 아니다.
 
 가상의 한국 B2B workflow automation SaaS 기업을 기준으로 Marketing Operations → 캠페인/웨비나 → CRM 인계 → PreSales Discovery/요구사항 → 기술 검증·제안 → 배포·사용자 정착·측정을 연결한다. 반복 마케팅 작업은 Salesforce Flow로 자동화하고, AI workflow·Ohana 기반 학습과 Slack 러닝 챌린지를 enablement 축으로 둔다. 중심 주제는 **엔터프라이즈 GTM·Salesforce 운영·AI Adoption**이다.
@@ -23,7 +23,7 @@
 
 - 확인됨: GTM 객체·권한, 등록 처리, Agentforce 초안 생성과 두 Agent(Salesforce 안), Discovery/Requirement, 한국어 가이드북(`guidebook/`)
 - 일부 확인: Slack 개발자 샌드박스 연결, Workflow Builder 미션 제출 → Salesforce 기록(재실행에도 1건)
-- 미실행: Slack Agent의 권한 없는 사용자 확인, 도움 해결·피드백·2회차 주간 공지 — [`docs/SLACK-SETUP.md`](docs/SLACK-SETUP.md)
+- 미실행: Slack Agent의 권한 없는 사용자 확인, Slack에서의 도움 해결·완료 회신·2회차 주간 공지 — [`docs/SLACK-SETUP.md`](docs/SLACK-SETUP.md)
 - 남은 사람 작업: AI 초안 검토, UAT, 별도 사용자 권한 확인
 
 ## 실행 방법

@@ -7,6 +7,8 @@
         <members>GTM_DraftServiceTest</members>
         <members>GTM_MetricsAccessTest</members>
         <members>GTM_MetricsService</members>
+        <members>GTM_HelpService</members>
+        <members>GTM_HelpServiceTest</members>
         <members>GTM_MissionService</members>
         <members>GTM_MissionServiceTest</members>
         <members>GTM_RegistrationApi</members>
@@ -63,6 +65,7 @@
         <members>GTM_Mission_Form</members>
         <members>GTM_Registration_Intake</members>
         <members>GTM_Review_Draft</members>
+        <members>GTM_Resolve_Help</members>
         <members>GTM_Submit_Mission</members>
         <name>Flow</name>
     </types>

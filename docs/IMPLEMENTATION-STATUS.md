@@ -26,8 +26,8 @@
 | 빈 구현으로 검증(red) | 40개 실행 중 35 실패 |
 | 구현 후 | 45 중 34 실패 → 권한 캐시·Campaign Member 상태·수정 불가 필드 문제를 고쳐 45/45 |
 | 고지 누락 점검 추가(red→green) | DraftService 9 중 1 실패 → 9/9 |
-| 최종 Apex | 47/47 통과, 실행분 커버리지 93% |
-| manifest validate(check-only) | 137/137 구성 요소, 테스트 오류 0 |
+| 최종 Apex | 51/51 통과, 실행분 커버리지 94% |
+| manifest validate(check-only) | 140/140 구성 요소, 테스트 오류 0 |
 | `npm test` | 17/17 (계약 9, 가이드북 8). 가이드북 검사는 생성기 없이 실패하는 것을 먼저 확인 |
 
 ## 실제 조직 runtime 증거
@@ -45,7 +45,7 @@
 
 | 항목 | 조건 |
 |---|---|
-| A17 남은 부분 | Slack 도움 요청의 해결(`Help_Resolved`)·피드백, 완료 회신 → [SLACK-SETUP.md](SLACK-SETUP.md) |
+| A17 남은 부분 | Slack에서 도움 해결(`GTM_Resolve_Help`를 부르는 워크플로), 완료 회신, 2회차 공지 → [SLACK-SETUP.md](SLACK-SETUP.md) |
 | A19 남은 부분 | 권한 없는 사용자 1명 ([호출 증거](evidence/slack-agent-invocation.json)) |
 
 ## 사람이 해야 남는 일

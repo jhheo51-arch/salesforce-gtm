@@ -90,3 +90,15 @@ test('guide never instructs bypassing approvals and carries no org secrets', () 
     assert.doesNotMatch(page, /dangerously|--no-verify|access_token|frontdoor\.jsp|my\.salesforce\.com/);
   }
 });
+
+test('documented deploy commands run every GTM test class', async () => {
+  const { readdir, readFile: read } = await import('node:fs/promises');
+  const classes = await readdir(new URL('../force-app/main/default/classes/', import.meta.url));
+  const tests = classes.filter((name) => name.endsWith('Test.cls')).map((name) => name.slice(0, -4));
+  for (const path of ['docs/OPERATIONS.md', 'guidebook/content/02-data-model.md']) {
+    const text = await read(new URL(`../${path}`, import.meta.url), 'utf8');
+    const command = text.split('\n').find((line) => line.includes('-l RunSpecifiedTests'));
+    assert.ok(command, `${path} has no deploy command`);
+    for (const name of tests) assert.ok(command.includes(`-t ${name}`), `${path} is missing -t ${name}`);
+  }
+});

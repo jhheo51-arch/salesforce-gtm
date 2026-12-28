@@ -30,14 +30,82 @@ checked: 2026-12-28
 
 ## 따라 하기
 
-자세한 순서는 [Slack 설정 안내](repo:docs/SLACK-SETUP.md)를 따른다. 참조 구현은 1–3단계를 개발자 샌드박스에서 실행했다. 4단계는 Salesforce Flow 대신 Workflow Builder 예약 실행으로 했다(org에서 Slack 메시지 액션이 보이지 않았다).
+아래 값은 참조 구현에 게시된 워크플로를 그대로 옮긴 것이다. 버튼 이름은 2026-12 영문 화면 기준이며, 빈 워크스페이스에서 이 순서를 처음부터 다시 실행해 본 적은 없다. 화면이 다르면 [Slack 설정 안내](repo:docs/SLACK-SETUP.md)와 공식 문서를 확인한다.
 
-1. Salesforce Setup에서 Slack 연결
-2. Workflow Builder 폼: 미션 키, 유형, 내용
-3. 폼 단계에서 `GTM_Submit_Mission` 실행(요청 키는 비움, channel=Slack)
-4. Workflow Builder 예약 실행으로 주간 공지 발송
-5. 제출 워크플로의 `Run a Flow` 뒤에 결과를 제출자에게 DM으로 보내는 단계 추가
-6. 도움 해결 워크플로: 제출 번호·답변 양식 → `GTM_Resolve_Help` → 결과를 테스트 채널에 게시
+### 0. 먼저 끝낼 것
+
+- 2차시 배포(Flow `GTM_Submit_Mission`, `GTM_Resolve_Help`)와 `GTM_Admin` 권한 세트 할당
+- 3차시 시드 실행. 미션 4건(`GTM-W1`–`GTM-W4`)이 없으면 제출이 실패한다
+
+### 1. 워크스페이스와 채널
+
+1. 유료 워크스페이스가 없으면 [Slack Developer Program](https://api.slack.com/developer-program)에 가입하고 개발자 샌드박스를 만든다. 가입·약관 동의는 본인이 한다
+2. 비공개 채널 `ai-learning-challenge`를 만든다
+3. Salesforce Setup의 Slack 설정과 Slack 관리자 화면의 `Salesforce organizations`에서 조직을 연결한다. 양쪽 승인은 관리자가 직접 한다
+
+### 2. 워크플로 `GTM Mission Submit`
+
+`Agents & tools` → `New` → `Workflow`에서 만든다. 시작 방식은 `Starts from a link in Slack`이다.
+
+1단계 `Collect info in a form`:
+
+| 질문 | 형식 | 선택지 |
+|---|---|---|
+| Mission key | 목록에서 선택 | `GTM-W1`, `GTM-W2`, `GTM-W3`, `GTM-W4` |
+| Submission type | 목록에서 선택 | `Completion`, `Help_Request`, `Feedback` |
+| Content (synthetic data only) | 긴 글 | – |
+
+선택지는 철자까지 똑같이 넣는다. Flow가 이 값을 그대로 저장한다.
+
+2단계 Salesforce의 `Run a Flow`. 처음 추가할 때 Salesforce 커넥터를 승인하고 본인 계정을 연결한다. Flow는 `GTM Submit Mission`을 고른다.
+
+| Flow 입력 | 넣을 값 |
+|---|---|
+| missionKey | 양식 답변 Mission key |
+| submissionType | 양식 답변 Submission type |
+| content | 양식 답변 Content |
+| requestKey | 비움 |
+| channel | `Slack` |
+
+3단계 `Send a message to a person`: 대상은 `Person who used this workflow`, 내용은 아래 문구 뒤에 Flow 결과 `message` 변수를 넣는다.
+
+```text
+[GTM PoC] 
+```
+
+`Publish` 후 링크를 복사하고 채널의 `Workflows` 탭에 추가한다.
+
+### 3. 워크플로 `GTM Help Resolve`
+
+시작 방식은 위와 같다.
+
+1. 양식: `Submission number (LS-0000)`(짧은 글), `Answer (synthetic data only)`(짧은 글)
+2. `Run a Flow` → `GTM Resolve Help`: `submissionNumber`에 첫 답변, `feedback`에 두 번째 답변
+3. `Send a message to a channel` → `ai-learning-challenge`, 내용은 `[GTM PoC] ` 뒤에 Flow 결과 `message`
+4. 게시하고 채널의 `Workflows` 탭에 추가한다. 여럿이 쓰면 실행 권한을 답변 담당자로 좁힌다
+
+### 4. 워크플로 `GTM Weekly Announce`
+
+시작 방식은 `On a schedule`, 매주 월요일이다. 단계는 `Send a message to a channel` 하나다. 마지막 줄의 `<제출 워크플로 링크>`는 2번에서 복사한 내 링크로 바꾼다. 링크는 저장소에 적지 않는다.
+
+```text
+[GTM PoC · 합성 데이터만] Ohana AI·자동화 러닝 챌린지 주간 공지
+• GTM-W1 안전한 AI 입력
+• GTM-W2 승인 근거로 Agentforce 초안 만들기
+• GTM-W3 Flow/Slack 자동화 사례
+• GTM-W4 결과 공유·회고
+이번 주 미션을 마치면 GTM Mission Submit으로 제출(Completion)하고, 막히면 Help_Request를 남겨 주세요. 실제 고객 정보는 쓰지 않습니다.
+<제출 워크플로 링크>
+```
+
+참조 구현에서는 줄바꿈이 한 문단으로 합쳐져 게시됐다. 첫 발송 전에 채널과 문구를 확인받고, 4주 뒤 게시를 해제한다.
+
+### 5. 왕복 확인
+
+1. `GTM Mission Submit`에서 `GTM-W1` / `Help_Request`를 제출한다 → 접수 DM, 상태 `Help_Open`
+2. 아래 검증 쿼리로 제출 번호(`Name`)를 확인한다
+3. `GTM Help Resolve`에 그 번호를 넣는다 → 채널에 해결 메시지, 상태 `Help_Resolved`
+4. 1번과 같은 내용을 다시 제출한다 → "이미 접수된 제출입니다.", 레코드는 늘지 않는다
 
 ## Claude 실행 프롬프트
 
@@ -56,12 +124,12 @@ checked: 2026-12-28
 ## 검증
 
 ```text
-SELECT Mission__r.Mission_Key__c, Type__c, Channel__c, Request_Key__c FROM GTM_Learning_Submission__c WHERE Channel__c = 'Slack'
+SELECT Name, Mission__r.Mission_Key__c, Type__c, Status__c, Channel__c FROM GTM_Learning_Submission__c WHERE Channel__c = 'Slack'
 ```
 
 ## 기대 결과와 증거
 
-실행 2회 `Completed`, Salesforce 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). [공지 증거](repo:docs/evidence/slack-weekly-announce.json). [피드백 증거](repo:docs/evidence/slack-help-feedback.json). 관련 인수 기준: A17(PARTIAL).
+참조 구현: 같은 제출 2회 실행에 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). [공지 증거](repo:docs/evidence/slack-weekly-announce.json). [피드백 증거](repo:docs/evidence/slack-help-feedback.json). 관련 인수 기준: A17(PARTIAL).
 
 ## 문제 해결/복구
 

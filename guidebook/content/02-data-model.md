@@ -32,7 +32,7 @@ checked: 2026-12-28
 3. `sf org assign permset -o gtm-dev -n GTM_Admin -n GTM_Admin_CRM`
 
 ```powershell
-sf project deploy start -o gtm-dev -x manifest/package.xml -l RunSpecifiedTests -t GTM_RegistrationServiceTest -t GTM_DraftServiceTest -t GTM_ReviewServiceTest -t GTM_MissionServiceTest -t GTM_MetricsAccessTest -t CampaignPilotRoutingTest
+sf project deploy start -o gtm-dev -x manifest/package.xml -l RunSpecifiedTests -t GTM_RegistrationServiceTest -t GTM_DraftServiceTest -t GTM_ReviewServiceTest -t GTM_MissionServiceTest -t GTM_MetricsAccessTest -t CampaignPilotRoutingTest -t GTM_HelpServiceTest
 ```
 
 ## Claude 실행 프롬프트

@@ -34,7 +34,11 @@ checked: 2026-12-28
 
 1. `sf agent publish authoring-bundle --api-name GTM_Employee_Assistant` 후 activate
 2. Salesforce에서 preview로 질문·거절·제출 확인
-3. 새 Agentforce 빌더에서 연결에 Slack 추가 → 커밋·활성화 → 권한 세트 할당 → Slack 조직 관리에서 승인
+3. Salesforce 설정의 `연결된 앱 OAuth 사용`에서 `Slack` 앱을 설치한다
+4. 새 Agentforce 빌더에서 새 버전을 만들고 연결에 Slack을 추가한 뒤 저장 → 커밋 → 활성화한다
+5. 대상 사용자에게 `GTM_Agent_Employee` 권한 세트를 준다
+6. Slack 조직 관리의 `Salesforce` → `Agentforce`에서 Agent를 허용하고 워크스페이스에 추가한다
+7. 테스트 채널에 Agent를 초대하고 @mention으로 호출한다. 답은 보낸 사람에게만 보인다
 
 ## Claude 실행 프롬프트
 

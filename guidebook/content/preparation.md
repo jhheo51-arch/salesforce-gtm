@@ -12,6 +12,18 @@ order: 1
 | Developer Edition | Agentforce·Einstein 생성형 AI 사용 가능 | 확인 |
 | Slack | Workflow Builder가 되는 유료 플랜 또는 무료 개발자 샌드박스, 관리자 승인, 내부 테스트 채널 | 개발자 샌드박스에서 확인 |
 
+## 따라 하는 방식
+
+저장소에는 완성된 코드가 있다. clone해서 각 차시의 명령으로 배포하고 확인하면 된다. 차시의 Claude 프롬프트에 있는 "구현해"는 해당 코드를 비우고 직접 다시 만들어 볼 때의 지시문이다. 빈 조직에서 전 차시를 처음부터 실행한 검증은 아직 하지 않았다.
+
+```powershell
+git clone https://github.com/jhheo51-arch/salesforce-gtm.git
+```
+
+## Agentforce 켜기
+
+Setup의 `Einstein 설정`에서 Einstein을 켜고 `Agentforce 에이전트`를 켠다. 참조 조직은 이미 켜져 있어 이 절차는 실행해 보지 않았다.
+
 ## 명령
 
 ```powershell

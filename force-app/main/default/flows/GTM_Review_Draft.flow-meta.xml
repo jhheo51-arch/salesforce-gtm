@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <actionCalls>
+        <name>Record_Decision</name>
+        <label>Record decision</label>
+        <locationX>176</locationX>
+        <locationY>400</locationY>
+        <actionName>GTM_ReviewService</actionName>
+        <actionType>apex</actionType>
+        <connector><targetReference>Done</targetReference></connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>reviewId</name><value><elementReference>Find_Review.Id</elementReference></value></inputParameters>
+        <inputParameters><name>decision</name><value><elementReference>decisionField</elementReference></value></inputParameters>
+        <inputParameters><name>finalContent</name><value><elementReference>finalField</elementReference></value></inputParameters>
+        <inputParameters><name>reason</name><value><elementReference>reasonField</elementReference></value></inputParameters>
+    </actionCalls>
+    <description>담당자가 AI 초안을 읽고 Approve / Edit / Reject 를 직접 기록하는 화면. 발송하지 않는다.</description>
+    <interviewLabel>GTM Review Draft {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GTM Review Draft</label>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Find_Review</name>
+        <label>Find review</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Decide</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters><field>Name</field><operator>EqualTo</operator><value><elementReference>reviewNumber</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GTM_AI_Review__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Pick</name>
+        <label>검토할 초안</label>
+        <locationX>176</locationX>
+        <locationY>100</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector><targetReference>Find_Review</targetReference></connector>
+        <fields>
+            <name>reviewNumber</name>
+            <dataType>String</dataType>
+            <fieldText>AI Review 번호 (예: AR-0000)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Decide</name>
+        <label>검토 결정</label>
+        <locationX>176</locationX>
+        <locationY>300</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector><targetReference>Record_Decision</targetReference></connector>
+        <fields>
+            <name>DraftText</name>
+            <fieldText>상태: {!Find_Review.Status__c}&lt;br/&gt;안전 표시: {!Find_Review.Safety_Flags__c}&lt;br/&gt;근거:&lt;br/&gt;{!Find_Review.Evidence_Snapshot__c}&lt;br/&gt;&lt;br/&gt;초안:&lt;br/&gt;{!Find_Review.Draft_Content__c}</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>decisionField</name>
+            <dataType>String</dataType>
+            <fieldText>결정: Approve / Edit / Reject</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>finalField</name>
+            <dataType>String</dataType>
+            <fieldText>확정본 (Edit 일 때)</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>reasonField</name>
+            <dataType>String</dataType>
+            <fieldText>검토 의견 (Edit·Reject 필수)</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Done</name>
+        <label>기록 완료</label>
+        <locationX>176</locationX>
+        <locationY>500</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>DoneText</name>
+            <fieldText>검토 결과를 기록했습니다. 외부 발송은 하지 않았습니다.</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Pick</targetReference></connector>
+    </start>
+    <status>Active</status>
+</Flow>

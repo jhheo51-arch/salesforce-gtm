@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GTM_Human_Approval_Required</fullName>
+    <active>true</active>
+    <description>승인 상태는 사람 검토자와 검토 시각이 있고 Draft에서만 전환할 수 있다.</description>
+    <errorConditionFormula>AND(
+    OR(ISPICKVAL(Status__c, "Approved"), ISPICKVAL(Status__c, "Edited_Approved")),
+    OR(
+        ISBLANK(Reviewer__c),
+        ISBLANK(Reviewed_At__c),
+        AND(NOT(ISNEW()), ISCHANGED(Status__c), NOT(ISPICKVAL(PRIORVALUE(Status__c), "Draft")))
+    )
+)</errorConditionFormula>
+    <errorMessage>승인은 Draft 상태에서 검토자와 검토 시각을 기록해야 합니다.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-28",
+  "agent": "GTM Employee Assistant",
+  "salesforce": {
+    "activeVersion": 3,
+    "connection": "slack",
+    "permissionSetAssignedToAdmin": "GTM_Agent_Employee"
+  },
+  "slack": {
+    "workspace": "GTM PoC Sandbox (developer sandbox)",
+    "permissionsApproved": [
+      "Act as an AI Agent in Slack",
+      "Send messages and respond to @mentions"
+    ],
+    "addedToWorkspaces": 1
+  },
+  "notVerified": [
+    "invocation in Slack",
+    "allowed and refused answers in Slack",
+    "record written from Slack via the agent",
+    "unauthorized user"
+  ],
+  "invocationAttempt": {
+    "date": "2026-12-28",
+    "result": "blocked before any message was sent",
+    "agentProfile": "Access restricted: no permission to use this app",
+    "slackAdminUsersTab": "Authentication failed: multiple Salesforce users matched the same email during auto auth",
+    "salesforceUsersWithThatEmail": 3,
+    "personalPreferences": "Connected as the user who holds GTM_Agent_Employee"
+  },
+  "afterManualSignIn": {
+    "date": "2026-12-28",
+    "slackAdminUsersTab": "Authenticated",
+    "agentProfile": "still Access restricted, rechecked several minutes later",
+    "slackAdminMemberPermissions": "Managed in Salesforce (read only)",
+    "salesforceAccessGrant": "GTM_Agent_Employee enables the agent and is assigned to the signed-in user",
+    "cause": "not identified"
+  },
+  "afterPermissionSetReassign": {
+    "date": "2026-12-28",
+    "action": "GTM_Agent_Employee unassigned and assigned again (1 assignment)",
+    "agentProfile": "still Access restricted after about 12 minutes",
+    "messagesSentToAgent": 0,
+    "cause": "not identified"
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mission__c</fullName>
+    <label>미션</label>
+    <type>Lookup</type>
+    <referenceTo>GTM_Learning_Mission__c</referenceTo>
+    <relationshipName>Submissions</relationshipName>
+    <relationshipLabel>Submissions</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

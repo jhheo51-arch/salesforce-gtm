@@ -1,0 +1,69 @@
+{
+  "executedAt": "2026-12-28T09:18:58.779Z",
+  "note": "synthetic data only",
+  "service": {
+    "consent_exception": [
+      2,
+      10
+    ],
+    "intake_error": [
+      1,
+      10
+    ],
+    "replay": [
+      1,
+      11
+    ],
+    "followup_avg_minutes": [
+      0,
+      2
+    ],
+    "discovery_complete": [
+      1,
+      1
+    ],
+    "requirement_trace": [
+      4,
+      5
+    ],
+    "ai_review_Draft": [
+      6,
+      14
+    ],
+    "ai_review_Needs_Evidence": [
+      2,
+      14
+    ],
+    "ai_review_Blocked": [
+      6,
+      14
+    ]
+  },
+  "recomputed": {
+    "consent_exception": [
+      2,
+      10
+    ],
+    "intake_error": [
+      1,
+      10
+    ],
+    "replay": [
+      1,
+      11
+    ],
+    "requirement_trace": [
+      4,
+      5
+    ]
+  },
+  "reconciliation": {
+    "received": 10,
+    "byStatus": {
+      "Succeeded": 3,
+      "Quarantined": 2,
+      "Human_Review": 5
+    },
+    "sumOfStatuses": 10
+  }
+}

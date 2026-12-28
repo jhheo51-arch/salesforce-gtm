@@ -1,0 +1,10 @@
+request_id,first_name,last_name,company,email,consent,consent_at,region,interest,event_status
+GTM-G01,Mina,Testkim,Synthetic Flow Co,g01@example.test,Granted,2026-12-01T09:00:00Z,Korea,Events,Registered
+GTM-G02,Joon,Testlee,Synthetic Flow Co,g02@example.test,Denied,2026-12-01T09:00:00Z,Korea,Events,Registered
+GTM-G03,Hana,Testpark,Synthetic Flow Co,g03@example.test,,,Korea,Content,Registered
+GTM-G04,Sua,,Synthetic Flow Co,g04@example.test,Granted,2026-12-01T09:00:00Z,Korea,Content,Registered
+GTM-G05,Kei,Testsato,Synthetic Flow Co,g05@example.test,Granted,2026-12-01T09:00:00Z,Japan,Events,Registered
+GTM-G07A,Mina,Testkim,Synthetic Flow Co,g07-other@example.test,Granted,2026-12-01T09:00:00Z,Korea,Events,Registered
+GTM-G07B,Other,Person,Synthetic Flow Co,g01@example.test,Granted,2026-12-01T09:00:00Z,Korea,Events,Registered
+GTM-G08,Mina,Testkim,Synthetic Flow Co,g01@example.test,Granted,2026-12-01T09:00:00Z,Korea,Events,Attended
+GTM-G10,broken,row

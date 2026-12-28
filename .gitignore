@@ -23,3 +23,6 @@ build/
 .DS_Store
 Thumbs.db
 .vscode/
+# agent publish가 내려받는 생성물 (원본은 aiAuthoringBundles)
+force-app/main/default/aiAgents/
+force-app/main/default/aiAgentDefinitionVersions/

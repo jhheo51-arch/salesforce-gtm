@@ -2,7 +2,7 @@
 
 ## 배포 (순서 중요)
 
-1. 검증만: `sf project deploy start -o <org> -x manifest/package.xml -l RunSpecifiedTests -t GTM_RegistrationServiceTest -t GTM_DraftServiceTest -t GTM_ReviewServiceTest -t GTM_MissionServiceTest -t GTM_MetricsAccessTest -t CampaignPilotRoutingTest --dry-run`
+1. 검증만: `sf project deploy start -o <org> -x manifest/package.xml -l RunSpecifiedTests -t GTM_RegistrationServiceTest -t GTM_DraftServiceTest -t GTM_ReviewServiceTest -t GTM_MissionServiceTest -t GTM_MetricsAccessTest -t CampaignPilotRoutingTest -t GTM_HelpServiceTest --dry-run`
 2. 통과하면 `--dry-run`을 빼고 배포
 3. `sf agent publish authoring-bundle -o <org> --api-name GTM_Marketing_Agent`, `sf agent activate -o <org> --api-name GTM_Marketing_Agent` (`GTM_Employee_Assistant`도 같이)
 4. `sf project deploy start -o <org> -d post-publish`

@@ -29,6 +29,8 @@
 
 ## 순서
 
+양식 항목, Flow 입력값, 공지 원문까지 담은 따라 하기 순서는 [실습 5](../guidebook/content/05-slack.md)에 있다.
+
 1. Salesforce Setup에서 Slack 설정(Guided Setup)을 열고 워크스페이스를 연결한다.
 2. Workflow Builder에서 폼을 만든다: 미션 키(`GTM-W1`~`GTM-W4`), 유형(`Completion`/`Help_Request`/`Feedback`), 내용(합성 데이터만 안내).
 3. 다음 단계로 Salesforce 커넥터의 Flow 실행을 추가하고 autolaunched Flow `GTM_Submit_Mission`을 고른다. `requestKey`는 비우고 `channel`에는 `Slack`을 넣는다.

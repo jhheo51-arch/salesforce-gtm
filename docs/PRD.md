@@ -1,7 +1,7 @@
 # Salesforce Enterprise GTM Transformation & AI Adoption
 
-**문서:** Product Requirements Document (PRD) v1.2  
-**상태:** 최종 목표범위. Agentforce·Slack 실연동과 마케팅 자동화를 완료 조건에 포함하고, 계정/플랜/권한은 구현 전 확인 게이트로 둔다.  
+**문서:** Product Requirements Document (PRD) v1.3  
+**상태:** 최종 목표범위. Agentforce·Slack 실연동, 마케팅 자동화, 워크숍형 가이드북까지 인수 범위에 포함한다.  
 **작성 기준일:** 2026-12-28  
 **프로젝트 폴더:** `projects/salesforce-korea-marketing-presales/`
 
@@ -158,6 +158,7 @@ Ohana는 Salesforce의 공식 내부 운영을 재현하는 뜻이 아니라, �
 | FR-17 | P0 | Flow로 이벤트 등록 검증, Campaign Member 상태 반영, 담당자 후속 Task·기한 알림 등 반복 마케팅/인계 업무를 자동화한다. | Flow 인터뷰·결정표와 테스트로 정상·예외·중복 동작 및 사람 개입 지점을 확인 |
 | FR-18 | P0 | Ohana 원칙의 4주 Slack AI·자동화 러닝 챌린지를 실제 운영하고 주간 미션·제출·동료 도움·진행/피드백을 측정한다. | Slack에서 합성 미션 공지→응답→완료/피드백 기록 end-to-end 검증 |
 | FR-19 | P0 | Agentforce Employee Agent를 Slack에 연결해 승인된 프로젝트 지식/AI·Flow 사용법을 안내하고 필요 시 안전한 Flow를 실행한다. | Slack agent 호출, Salesforce 권한 준수, 허용·거부·오류 시나리오 검증 및 필수 add-on/workspace 권한 확인 |
+| FR-20 | P0 | PRD/ACCEPTANCE와 동기화되는 한국어 workshop-style 정적 가이드북을 제공한다. 차시별 목표·사전조건·Claude prompt·예상 artifact·실행 검수·복구·완료 상태를 포함한다. | 로컬 build/preview, 네비게이션·검색·접근성 기본 검사, 모든 차시와 acceptance 연결 및 실제 runtime 상태 readback |
 
 ## 7. 데이터 모델·출처
 
@@ -237,7 +238,8 @@ AI가 사용 가능하면 합성 평가셋은 승인 근거가 충분/부족한 
 4. **Gate 3 — Integration & operations:** mock 또는 승인된 API, 대사·재시도·오류 큐, CI·배포·롤백·Runbook.
 5. **Gate 4 — Agentforce adoption:** Agentforce-enabled Developer Edition/승인 org를 확보하고 실제 Agentforce Marketing Enablement Agent를 구성·평가·시연한다. 필요한 add-on/권한이 없으면 프로젝트는 BLOCKED이며, 문서만으로 통과 처리하지 않는다.
 6. **Gate 5 — Slack enablement:** Salesforce org↔Slack workspace를 실제 연결하고 Salesforce Flow Slack actions와 Slack Workflow Builder/Agentforce in Slack을 구성한다. Pro/Business+/Enterprise 및 관리자 승인 등 필요한 조건을 충족해 미션 공지→제출→피드백→완료까지 검증한다.
-7. **Gate 6 — Handover:** 교육·운영자 인계·측정 정의·개선 백로그·최종 제안 패키지.
+7. **Gate 6 — Guidebook:** 정적 workshop site와 0–8 차시, 안전/라이선스 경계, 검증 증거와 문제 해결 가이드를 완성한다.
+8. **Gate 7 — Handover:** 교육·운영자 인계·측정 정의·개선 백로그·최종 제안 패키지.
 
 각 Gate에는 산출물 소유자, 승인자, 테스트, 진입 조건, 종료 조건을 백로그에서 추가한다. PRD 단계에서 공수·달력 기간을 임의로 고정하지 않는다.
 
@@ -272,3 +274,4 @@ AI가 사용 가능하면 합성 평가셋은 승인 근거가 충분/부족한 
 - v1.0: B2B 엔터프라이즈 소프트웨어 시나리오, 직무별 요구 커버리지, 데이터·보안·라이선스 경계, 수용 기준, SI 단계 게이트와 커리어 증거를 정의. 6개 desk-review 페르소나의 지적을 반영.
 - v1.1: 국내 B2B workflow automation SaaS 합성 시나리오, 단일 MVP vertical slice와 G01–G12 golden cases를 고정.
 - v1.2: Agentforce Marketing/Employee Agent 실제 실행, Salesforce↔Slack 연결, Slack Workflow Builder 러닝 챌린지 자동화를 P0 완료 조건으로 승격. 미확인 기능은 옵션으로 축소하지 않고 자원·권한 확보 전 BLOCKED로 관리.
+- v1.3: workshop-style 가이드북 웹사이트와 차시별 프롬프트/검수/복구 가이드를 P0 산출물로 추가.

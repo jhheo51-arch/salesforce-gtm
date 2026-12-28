@@ -4,8 +4,9 @@
 
 ## 문서·기획 상태
 
-- `docs/PRD.md` v1.2 작성: Agentforce 실생성, Slack 양방향 연결·Workflow Builder·Slack의 Employee Agent, Flow 마케팅 자동화를 모두 최종 인수 조건에 포함.
+- `docs/PRD.md` v1.3 작성: Agentforce 실생성, Slack 양방향 연결·Workflow Builder·Slack의 Employee Agent, Flow 마케팅 자동화, workshop guidebook을 모두 최종 인수 조건에 포함.
 - `docs/AGENTFORCE-SLACK-IMPLEMENTATION.md`: 실제 연결 구성요소, 계정/플랜/관리자 조건, 안전 경계, E2E 완료 계약을 기록.
+- `docs/GUIDEBOOK-SPEC.md`: 워크숍형 한국어 학습 사이트의 차시 구성과 공통 템플릿, 실제 검증 인수 조건을 기록. 사이트 자체는 아직 미구현.
 - `docs/PRD-REVIEW.md` simulated desk review: 후원자, Marketing Ops, PreSales, Enterprise Architect/Security, SI Delivery/QA, AI Adoption 관점과 빌드 준비성 재검토. 실제 사용자 인터뷰는 아님.
 - Desk review는 실제 고객/현업 인터뷰가 아니다. 사용자 문제 가설·기준선·비용/일정 목표는 실제 확인 전 미검증이다.
 - PRD를 기준으로 실행 가능한 전체 Salesforce 기능은 아직 배포되지 않았다.

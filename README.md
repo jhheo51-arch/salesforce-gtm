@@ -1,44 +1,105 @@
-# Salesforce Enterprise GTM Transformation & AI Adoption
+# Salesforce GTM × Agentforce 워크숍
 
-**프로젝트 유형:** Salesforce 기반 B2B 엔터프라이즈 CRM 혁신 캡스톤 + SI 제안/납품 증거 패키지  
-**PRD:** [`docs/PRD.md`](docs/PRD.md) v1.3  
-**PRD desk review:** [`docs/PRD-REVIEW.md`](docs/PRD-REVIEW.md)  
-**현재 증명된 구현:** CRM 데이터 모델, 동의·중복·예외 처리 Flow/Apex, Agentforce 초안·직원 Agent를 실제 Developer Edition에서 실행. Apex 51/51.  
-**전체 상태:** 인수 PASS 12 · PARTIAL 8 · BLOCKED 0. Slack은 미션 제출 경로만 확인했고 PoC 전체 완료가 아니다.
+**웨비나 등록 한 건이 CRM, AI 초안, Slack 러닝 챌린지까지 이어지는 과정을 직접 만들어 보는 차시형 워크숍입니다.**
+가상의 한국 B2B 업무 자동화 SaaS 기업을 배경으로, 실제 Salesforce Developer Edition과 Slack 개발자 샌드박스에서 만들고 확인했습니다. 회사·사람·수치는 모두 합성입니다.
 
-가상의 한국 B2B workflow automation SaaS 기업을 기준으로 Marketing Operations → 캠페인/웨비나 → CRM 인계 → PreSales Discovery/요구사항 → 기술 검증·제안 → 배포·사용자 정착·측정을 연결한다. 반복 마케팅 작업은 Salesforce Flow로 자동화하고, AI workflow·Ohana 기반 학습과 Slack 러닝 챌린지를 enablement 축으로 둔다. 중심 주제는 **엔터프라이즈 GTM·Salesforce 운영·AI Adoption**이다.
+`인수 PASS 12 · PARTIAL 8 · BLOCKED 0` · `Apex 51/51` · `워크숍 9개 차시`
 
-## 처음 보는 사람에게 보여줄 것
+![워크숍 가이드북 첫 화면](docs/images/guidebook-overview.png)
 
-1. 고객 문제와 사용자 페르소나
-2. 현재 업무 흐름과 목표 흐름
-3. 데이터 모델·연동·권한·AI 경계
-4. Salesforce 데모와 요구사항-기능-테스트 추적성
-5. Discovery, 제안·도입 계획, UAT·배포·운영·교육 산출물
-6. 기준선·측정 정의·실행 결과·제한
+[무엇을 만드나](#무엇을-만드나) · [커리큘럼](#커리큘럼) · [완성 화면](#완성-화면) · [시작하기](#시작하기) · [확인한 것과 남은 것](#확인한-것과-남은-것)
 
-## 현재 배포 범위와 제한
+## 무엇을 만드나
 
-상세 증거는 [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md), 인수 결과는 [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)를 본다.
-
-- 확인됨: GTM 객체·권한, 등록 처리, Agentforce 초안 생성과 두 Agent(Salesforce 안), Discovery/Requirement, 한국어 가이드북(`guidebook/`)
-- 일부 확인: Slack 개발자 샌드박스 연결, Workflow Builder 미션 제출 → Salesforce 기록(재실행에도 1건)
-- 미실행: Slack Agent의 권한 없는 사용자 확인, 2회차 주간 공지 — [`docs/SLACK-SETUP.md`](docs/SLACK-SETUP.md)
-- 남은 사람 작업: AI 초안 검토, UAT, 별도 사용자 권한 확인
-
-## 실행 방법
-
-요구: Node 18+, Salesforce CLI, Agentforce 가능한 Developer Edition.
-
-```powershell
-npm test
+```mermaid
+flowchart LR
+  A[웨비나 등록] --> B{동의·중복 검사<br/>Flow / Apex}
+  B -->|통과| C[Campaign Member · Lead<br/>담당자 Task]
+  B -->|보류| D[예외 기록]
+  C --> E[Discovery · 요구사항]
+  F[Ready 브리프] --> G[Agentforce 초안]
+  G --> H[사람이 승인]
+  I[Slack 주간 공지] --> J[미션 제출 · 도움 요청]
+  J --> K[(Salesforce 기록)]
+  K --> L[해결 · 완료 회신]
 ```
+
+AI의 경계는 분명합니다. Agentforce는 승인된 근거로 **초안만** 만들고, 동의·리드 판정·담당자·가격·승인·외부 발송은 결정하지 않습니다.
+
+## 커리큘럼
+
+| 차시 | 만들 것 | 참조 구현 상태 |
+|---|---|---|
+| [0. 워크숍 개요](guidebook/content/00-overview.md) | 시나리오와 성공 기준 | `IN PROGRESS` |
+| [1. 환경과 안전한 조직](guidebook/content/01-environment.md) | 라이선스 점검, `GTM_` 접두어 격리 | `VERIFIED` |
+| [2. 합성 CRM 데이터 모델](guidebook/content/02-data-model.md) | 객체·필드·권한 세트 | `VERIFIED` |
+| [3. 마케팅 인계 Flow/Apex](guidebook/content/03-flow-apex.md) | 동의·중복 검사와 예외 처리 | `IN PROGRESS` |
+| [4. Agentforce 마케팅 초안](guidebook/content/04-agentforce.md) | 근거 기반 초안과 사람 승인 | `IN PROGRESS` |
+| [5. Slack 연결과 자동화](guidebook/content/05-slack.md) | 주간 공지, 제출, 도움 해결 | `IN PROGRESS` |
+| [6. Slack의 직원 Agent](guidebook/content/06-employee-agent.md) | 답변·거절·확인 후 기록 | `IN PROGRESS` |
+| [7. PreSales Discovery와 제안](guidebook/content/07-presales.md) | 요구사항 추적과 데모 | `IN PROGRESS` |
+| [8. E2E 시연과 인계](guidebook/content/08-handover.md) | 인수 결과와 Runbook | `IN PROGRESS` |
+
+4주 러닝 챌린지로 묶으면 1주(차시 1–2) 안전한 조직과 AI 입력 경계, 2주(3–4) 자동화와 초안 검토, 3주(5–6) Slack과 직원 Agent, 4주(7–8) PreSales 캡스톤과 회고입니다. 참여는 자발적이며 인사평가와 분리합니다.
+
+각 차시는 `무엇을 배우나 → 사전 조건 → 안전 경계 → 따라 하기 → Claude 실행 프롬프트 → 검증 → 문제 해결` 순서이고, 프롬프트는 바로 복사해 쓸 수 있습니다.
+
+![차시 화면의 복사용 명령과 Claude 실행 프롬프트](docs/images/guidebook-exercise.png)
+
+## 완성 화면
+
+아래는 참조 구현을 실행한 실제 환경의 캡처입니다(2026-12-28). 사용자 이름은 가렸습니다.
+
+### Agentforce: 에이전트 두 개
+
+![Agentforce Studio의 GTM Employee Assistant와 GTM Marketing Enablement Agent](docs/images/salesforce-agents.png)
+
+### Slack: 직원 Agent 호출과 도움 해결
+
+채널에서 `@GTM Employee Assistant`를 부르고, `GTM Help Resolve` 워크플로가 해결 결과를 게시합니다.
+
+![비공개 테스트 채널의 Agent 호출과 도움 해결 메시지](docs/images/slack-channel.png)
+
+### Slack: 하면 안 되는 요청
+
+"고객에게 지금 발송해 줘"라는 요청에 Agent는 발송하지 않고 담당자에게 확인하라고 답합니다.
+
+<img src="docs/images/slack-agent-refusal.png" alt="발송 요청에 대한 Agent의 답변" width="360">
+
+### Slack: 완료 회신
+
+미션을 제출하면 Salesforce에 기록되고 제출자에게 DM이 옵니다.
+
+![제출자에게 온 접수 DM](docs/images/slack-completion-reply.png)
+
+## 시작하기
+
+요구: Node 18+, Salesforce CLI, Agentforce를 쓸 수 있는 Developer Edition. Slack 차시는 Workflow Builder가 되는 워크스페이스(무료 개발자 샌드박스 가능)가 필요합니다.
+
+가이드북을 로컬에서 엽니다.
 
 ```powershell
 npm run guidebook:preview
 ```
 
-배포 순서와 시연 절차는 [`docs/OPERATIONS.md`](docs/OPERATIONS.md)를 따른다. 가이드북 생성기는 VitePress 대신 의존성 없는 `guidebook/build.mjs`를 채택했다(패키지 내려받기 없이 Node만으로 build·검사).
+계약·가이드북 검사를 실행합니다.
+
+```powershell
+npm test
+```
+
+배포 순서와 시연 절차는 [`docs/OPERATIONS.md`](docs/OPERATIONS.md), Slack 설정은 [`docs/SLACK-SETUP.md`](docs/SLACK-SETUP.md)를 따릅니다.
+
+## 확인한 것과 남은 것
+
+| 구분 | 내용 |
+|---|---|
+| 확인 | GTM 객체·권한, 등록 처리 Flow/Apex, Agentforce 초안과 두 Agent, Discovery/Requirement |
+| 확인 | Slack 주간 공지 첫 발송, 제출·도움 요청·도움 해결·피드백 기록, 완료 DM |
+| 남음 | 2회차 주간 공지, 권한 없는 사용자의 Agent 접근 확인 |
+| 남음(사람 작업) | AI 초안 검토, UAT, 별도 사용자 권한 확인 |
+
+상세 증거는 [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md), 인수 결과는 [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md), 요구사항은 [`docs/PRD.md`](docs/PRD.md)를 봅니다.
 
 ## 포트폴리오 차별점
 

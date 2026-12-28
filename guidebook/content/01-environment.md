@@ -2,7 +2,7 @@
 title: 실습 1 · 개발 환경과 안전한 조직
 nav: 1. 환경과 안전한 조직
 order: 11
-status: BLOCKED
+status: VERIFIED
 checked: 2026-12-28
 ---
 ## 무엇을 배우나

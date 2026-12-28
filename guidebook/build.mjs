@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const content = join(here, 'content');
 const dist = join(here, 'dist');
-const REPO = 'https://github.com/jhheo51-arch/salesforce-gtm/blob/feat/gtm-poc-implementation/';
+const REPO = 'https://github.com/jhheo51-arch/salesforce-gtm/blob/main/';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => s.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');

@@ -1,6 +1,6 @@
 # Salesforce ↔ Slack 설정 안내 (진행 중 · 일부 검증)
 
-상태(2026-12-28): Slack 개발자 샌드박스(기본, 약 1개월 후 보관 처리)에서 진행 중이다. A17은 미션 제출 경로만 확인했고(PARTIAL), A19는 **아직 검증 전**이다.
+상태(2026-12-28): Slack 개발자 샌드박스(기본, 약 1개월 후 보관 처리)에서 진행 중이다. A17은 미션 제출 경로와 주간 공지 첫 발송을 확인했고(PARTIAL). 제출 양식의 Salesforce 연결 오류는 단계를 다시 만들어 해결했고 도움 요청 1건(`Help_Open`)을 확인했다, A19는 **아직 검증 전**이다.
 
 | 항목 | 상태 |
 |---|---|
@@ -32,7 +32,7 @@
 1. Salesforce Setup에서 Slack 설정(Guided Setup)을 열고 워크스페이스를 연결한다.
 2. Workflow Builder에서 폼을 만든다: 미션 키(`GTM-W1`~`GTM-W4`), 유형(`Completion`/`Help_Request`/`Feedback`), 내용(합성 데이터만 안내).
 3. 다음 단계로 Salesforce 커넥터의 Flow 실행을 추가하고 autolaunched Flow `GTM_Submit_Mission`을 고른다. `requestKey`는 비우고 `channel`에는 `Slack`을 넣는다.
-4. 주간 공지용 Salesforce scheduled flow를 만들고 Send Slack Message 액션으로 테스트 채널에 미션 키와 링크만 보낸다. 첫 발송 전 채널과 문구를 확인받는다.
+4. 주간 공지는 Workflow Builder의 `On a schedule` → `Send a message to a channel`로 만든다(참조 구현: `GTM Weekly Announce`, 매주 월요일). 첫 발송 전 채널과 문구를 확인받고, 4주 뒤 게시를 해제한다. Salesforce scheduled flow의 Send Slack Message 액션은 참조 org의 액션 목록에 없어 쓰지 않았다(원인 미확인).
 5. 먼저 Salesforce 설정의 `연결된 앱 OAuth 사용`에서 `Slack` 앱을 `설치`한다(Trailhead의 첫 단계). 다음으로 새 Agentforce 빌더에서 `GTM Employee Assistant`의 새 버전을 만들고 연결에 Slack을 추가한 뒤 저장·커밋·활성화한다(Agent Script의 `connection slack:`). 대상 사용자에게 `GTM_Agent_Employee` 권한 세트를 준다.
 6. Slack 조직 관리의 Salesforce → Agentforce에서 Agent를 검토해 허용하고 워크스페이스에 추가한다. 요청 권한은 "AI Agent로 동작", "메시지 발송·@mention 응답"이었다.
 
@@ -42,5 +42,6 @@
 
 - 공지 메시지 → 폼 제출 → `GTM_Learning_Submission__c` 1건(Channel `Slack`)
 - 같은 제출 재실행 후에도 1건
+- 제출 양식의 Salesforce 단계에 `Connect your external account`가 보이면 계정을 다시 연결한다. 그래도 게시 버전에 반영되지 않으면 `Run a Flow` 단계를 삭제하고 같은 매핑으로 다시 만들어 게시한다(참조 구현에서 이 방법으로 해결)
 - 도움 요청은 `Help_Open`, 해결 후 `Help_Resolved`
 - @mention 질문에 승인 Playbook만 답변, 발송·가격 요청 거절, 권한 없는 사용자 거부

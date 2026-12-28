@@ -7,11 +7,12 @@ checked: 2026-12-28
 ---
 ## 무엇을 배우나
 
-미션 공지 → 제출·도움 요청 → Salesforce 기록 → 완료 공유의 왕복을 만든다. 참조 구현은 제출 → Salesforce 기록까지 확인했고, 공지·도움 요청·완료 공유가 남았다.
+미션 공지 → 제출·도움 요청 → Salesforce 기록 → 완료 공유의 왕복을 만든다. 참조 구현은 주간 공지 첫 발송, 제출과 도움 요청의 Salesforce 기록을 확인했고, 도움 해결·완료 공유가 남았다.
 
 ## 완료 결과
 
-- (대기) 공지·리마인더 Flow의 Slack 메시지 액션
+- (확인됨) Workflow Builder 예약 공지의 첫 발송
+- (대기) 리마인더
 - (확인됨) Workflow Builder 폼 → Salesforce Flow 실행, 같은 제출 재실행에도 1건
 - (준비됨) `GTM_Submit_Mission` Flow, 미션 4건, 중복 방지 키
 
@@ -29,12 +30,12 @@ checked: 2026-12-28
 
 ## 따라 하기
 
-자세한 순서는 [Slack 설정 안내](repo:docs/SLACK-SETUP.md)를 따른다. 참조 구현은 1–3단계를 개발자 샌드박스에서 실행했다. 4단계는 실행하지 않았다.
+자세한 순서는 [Slack 설정 안내](repo:docs/SLACK-SETUP.md)를 따른다. 참조 구현은 1–3단계를 개발자 샌드박스에서 실행했다. 4단계는 Salesforce Flow 대신 Workflow Builder 예약 실행으로 했다(org에서 Slack 메시지 액션이 보이지 않았다).
 
 1. Salesforce Setup에서 Slack 연결
 2. Workflow Builder 폼: 미션 키, 유형, 내용
 3. 폼 단계에서 `GTM_Submit_Mission` 실행(요청 키는 비움, channel=Slack)
-4. 주간 공지 Flow에 Send Slack Message 추가
+4. Workflow Builder 예약 실행으로 주간 공지 발송
 
 ## Claude 실행 프롬프트
 
@@ -58,15 +59,16 @@ SELECT Mission__r.Mission_Key__c, Type__c, Channel__c, Request_Key__c FROM GTM_L
 
 ## 기대 결과와 증거
 
-실행 2회 `Completed`, Salesforce 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). 관련 인수 기준: A17(PARTIAL).
+실행 2회 `Completed`, Salesforce 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). [공지 증거](repo:docs/evidence/slack-weekly-announce.json). 관련 인수 기준: A17(PARTIAL).
 
 ## 문제 해결/복구
 
-연결이 끊기면 Salesforce의 `GTM Mission Form` 화면으로 제출한다(수동 경로). 수동 경로 성공은 A17 통과가 아니다.
+제출 양식에 `Connect your external account`가 보이면 Salesforce 계정을 다시 연결한다. 게시 버전에 반영되지 않으면 `Run a Flow` 단계를 다시 만들어 게시한다. 그 전까지는 Salesforce의 `GTM Mission Form` 화면으로 제출한다(수동 경로). 수동 경로 성공은 A17 통과가 아니다.
 
 ## 완료 체크리스트
 
 - [x] Slack 연결
 - [!] 공지→응답→추적 왕복
 - [x] Salesforce 수신 Flow와 Apex 테스트
-- [ ] 도움 요청·피드백을 Slack에서 확인
+- [x] 도움 요청을 Slack에서 확인
+- [ ] 도움 해결·피드백을 Slack에서 확인

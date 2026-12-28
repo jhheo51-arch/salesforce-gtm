@@ -1,7 +1,7 @@
 # Salesforce Enterprise GTM Transformation & AI Adoption
 
 **프로젝트 유형:** Salesforce 기반 B2B 엔터프라이즈 CRM 혁신 캡스톤 + SI 제안/납품 증거 패키지  
-**PRD:** [`docs/PRD.md`](docs/PRD.md) v1.2  
+**PRD:** [`docs/PRD.md`](docs/PRD.md) v1.3  
 **PRD desk review:** [`docs/PRD-REVIEW.md`](docs/PRD-REVIEW.md)  
 **현재 증명된 구현:** 동의 기반 lead-routing Apex 서비스와 테스트 2개 클래스만 Developer Edition에 배포. 테스트 4개 통과.  
 **전체 상태:** Agentforce·Slack 실연동을 최종 완료 조건으로 확정. 현재 전 흐름의 end-to-end 구현과 현업 검증은 미완료.
@@ -34,6 +34,7 @@ Aurora Owners 360은 자동차 CX/VOC, VoC Lens는 VOC 분석, CRM-LOOP는 캠�
 | [`docs/PRD.md`](docs/PRD.md) | 제품 목표·사용자·요구사항·데이터·보안·측정·라이선스·단계 게이트 |
 | [`docs/PRD-REVIEW.md`](docs/PRD-REVIEW.md) | 6개 desk-review 페르소나, 발견점, 보완·남은 검증 |
 | [`docs/AGENTFORCE-SLACK-IMPLEMENTATION.md`](docs/AGENTFORCE-SLACK-IMPLEMENTATION.md) | Agentforce 실생성, Salesforce↔Slack 연결, Slack 자동화 E2E 인수 기준 |
+| [`docs/GUIDEBOOK-SPEC.md`](docs/GUIDEBOOK-SPEC.md) | AIforce 워크숍처럼 따라 만드는 차시형 한국어 가이드북 사이트 명세 |
 | [`CLAUDE.md`](CLAUDE.md) | Claude 구현 순서·테스트·credential/외부 메시지 경계 |
 | [`docs/REFERENCES.md`](docs/REFERENCES.md) | 사용자 제공 직무 자료, 공개 채용 직무, GitHub 중복 검토 출처 |
 | [`docs/PROJECT-BRIEF.md`](docs/PROJECT-BRIEF.md) | 직무 연결과 프로젝트 한 페이지 설명 |

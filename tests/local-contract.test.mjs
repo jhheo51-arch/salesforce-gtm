@@ -7,7 +7,7 @@ const readProjectFile = (relativePath) =>
 
 test('acceptance matrix covers the end-to-end marketing and presales evidence', async () => {
   const acceptance = await readProjectFile('docs/ACCEPTANCE.md');
-  for (const id of ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19']) {
+  for (const id of ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19', 'A20']) {
     assert.match(acceptance, new RegExp(`\\| ${id} \\|`));
   }
 });
@@ -61,10 +61,10 @@ test('PRD includes enterprise requirements and a documented multi-persona desk r
   assert.match(review, /남은 검증/);
 });
 
-test('PRD v1.2 fixes one synthetic MVP slice, golden cases, and live Agentforce/Slack goals', async () => {
+test('PRD v1.3 fixes one synthetic MVP slice, golden cases, and live Agentforce/Slack goals', async () => {
   const prd = await readProjectFile('docs/PRD.md');
   const review = await readProjectFile('docs/PRD-REVIEW.md');
-  assert.match(prd, /Product Requirements Document \(PRD\) v1\.2/);
+  assert.match(prd, /Product Requirements Document \(PRD\) v1\.3/);
   assert.match(prd, /MVP vertical slice/);
   assert.match(prd, /이벤트 참석자 CSV.*PreSales Discovery 및 Requirement/s);
   for (const id of ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12']) {
@@ -73,7 +73,7 @@ test('PRD v1.2 fixes one synthetic MVP slice, golden cases, and live Agentforce/
   assert.match(prd, /실제 Salesforce Korea 내부 프로세스라고 주장하지 않는다/);
   assert.match(prd, /실제 사용자 인터뷰를 하지 않았으며|실제 인터뷰 전/);
   assert.match(prd, /최종 시연에 포함할 목표 기능/);
-  assert.match(review, /PRD\.md` v1\.2/);
+  assert.match(review, /PRD\.md` v1\.3/);
   assert.match(review, /실제 고객 인터뷰가 아닌/);
 });
 
@@ -93,4 +93,20 @@ test('enablement scope includes live Agentforce, Slack workflows, Ohana learning
   assert.match(implementation, /Slack에서 같은 Agentforce Employee Agent/);
   assert.match(implementation, /Salesforce Flow가 Slack/);
   assert.match(implementation, /E2E 완료 조건/);
+});
+
+test('workshop guidebook specification is required and maps to PRD/acceptance', async () => {
+  const prd = await readProjectFile('docs/PRD.md');
+  const acceptance = await readProjectFile('docs/ACCEPTANCE.md');
+  const guidebook = await readProjectFile('docs/GUIDEBOOK-SPEC.md');
+  const claude = await readProjectFile('CLAUDE.md');
+  assert.match(prd, /Product Requirements Document \(PRD\) v1\.3/);
+  assert.match(prd, /FR-20 \| P0/);
+  assert.match(acceptance, /\| A20 \|/);
+  for (const section of ['## 차시 구성', '## 차시 페이지 공통 템플릿', '## 가이드북 인수 조건']) {
+    assert.ok(guidebook.includes(section), `Missing guidebook section: ${section}`);
+  }
+  assert.match(guidebook, /Agentforce\/Slack은 이 프로젝트의 필수 최종 기능/);
+  assert.match(guidebook, /Bypass \(trust all\)/);
+  assert.match(claude, /Build the Korean workshop-style guidebook site/);
 });

@@ -25,6 +25,7 @@ PRD 요구사항은 `FR-xx` ID와 연결한다. 모든 시스템 레코드·사�
 | A17 | Ohana Slack 러닝 챌린지 | 4주 미션 공지·제출·도움 요청·완료/피드백이 실제 Slack workspace에서 자동화되고 Salesforce에서 상태를 추적한다. | TODO: Slack Workflow Builder와 Salesforce Flow 양방향 E2E |
 | A18 | Agentforce AI workflow와 enablement | 승인 입력→근거→초안→사람 검토→피드백 흐름이 실제 Agentforce로 동작하고 사용자가 AI 제한/수동 절차를 설명한다. | TODO: 실제 생성·사람 승인 포함 E2E |
 | A19 | Agentforce in Slack | 승인된 Slack 테스트 채널에서 직원 Agentforce Agent를 호출하고 허용된 답변/Flow만 실행하며 Salesforce 권한을 따른다. | TODO: Agentforce/Slack plan 및 admin setup 완료 후 검증 |
+| A20 | Workshop guidebook | 한국어 정적 사이트가 로컬 build/preview되고, 실습 0–8이 각 acceptance ID·선행 조건·Claude prompt·검수/readback·복구와 연결된다. | TODO: build/link/navigation/mobile/keyboard/acceptance coverage 확인 |
 
 ## 현재 Salesforce runtime evidence
 

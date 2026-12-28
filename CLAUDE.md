@@ -11,6 +11,7 @@ Build the portfolio PoC defined in `docs/PRD.md`. Final acceptance requires a re
 3. `docs/ACCEPTANCE.md`
 4. `docs/AGENTFORCE-SLACK-IMPLEMENTATION.md`
 5. `docs/IMPLEMENTATION-STATUS.md`
+6. `docs/GUIDEBOOK-SPEC.md`
 
 ## Execution order
 
@@ -22,6 +23,7 @@ Build the portfolio PoC defined in `docs/PRD.md`. Final acceptance requires a re
 6. Connect the authorized Slack workspace to the Salesforce org. Configure Flow Slack actions and Slack Workflow Builder for the four-week challenge; connect the Employee Agent to Slack where entitlement permits.
 7. Run acceptance IDs A01–A19, plus the 12 golden cases. Read back Salesforce records and Slack messages/workflow submissions to prove end-to-end behavior.
 8. Update status docs with exact completed/blocked scope, test output, setup requirements, and reproducible demo steps.
+9. Build the Korean workshop-style guidebook site in `guidebook/` following `docs/GUIDEBOOK-SPEC.md`. Keep every exercise linked to PRD/acceptance IDs, include safe copy-ready Claude prompts and readback criteria, and test the site build/navigation. Do not copy the reference workshop's prose, prompts, screenshots, or design assets.
 
 ## Safety and evidence
 

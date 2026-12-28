@@ -1,5 +1,7 @@
 # Slack의 Employee Agent `Access restricted` 지원 문의문
 
+> 2026-12-28 이후 확인: 제한이 사라져 Slack에서 호출에 성공했다. 원인은 확인되지 않았고 이 문의문은 보내지 않았다. 다시 발생할 때 사용한다.
+
 2026-12-28에 확인한 내용이다. 저장소에는 org·계정 식별자를 넣지 않았다. **보낼 때** `<...>` 자리만 채우고, 비밀번호·토큰·세션이 담긴 URL은 넣지 않는다.
 
 - 보낼 곳: Salesforce(Agentforce 접근 판단 담당)를 먼저, 답이 없으면 Slack. Developer Edition은 케이스 접수가 안 될 수 있으므로 그때는 Trailblazer Community(Agentforce 그룹)에 같은 글을 올린다. 커뮤니티 글에는 식별자를 넣지 않는다.

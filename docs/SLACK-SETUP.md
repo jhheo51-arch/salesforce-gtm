@@ -1,6 +1,6 @@
 # Salesforce ↔ Slack 설정 안내 (진행 중 · 일부 검증)
 
-상태(2026-12-28): Slack 개발자 샌드박스(기본, 약 1개월 후 보관 처리)에서 진행 중이다. A17은 미션 제출 경로와 주간 공지 첫 발송을 확인했고(PARTIAL). 제출 양식의 Salesforce 연결 오류는 단계를 다시 만들어 해결했고 도움 요청 1건(`Help_Open`)을 확인했다, A19는 **아직 검증 전**이다.
+상태(2026-12-28): Slack 개발자 샌드박스(기본, 약 1개월 후 보관 처리)에서 진행 중이다. A17은 미션 제출 경로와 주간 공지 첫 발송을 확인했고(PARTIAL). 제출 양식의 Salesforce 연결 오류는 단계를 다시 만들어 해결했고 도움 요청 1건(`Help_Open`)을 확인했다, A19는 채널 호출의 답변·거절·확인 후 기록 생성을 확인했다(PARTIAL, 권한 없는 사용자 확인 남음).
 
 | 항목 | 상태 |
 |---|---|
@@ -11,7 +11,7 @@
 | Workflow Builder 워크플로 `GTM Mission Submit` (링크 → 양식 → `Run a Flow`) | 게시 · 2회 실행 `Completed` · Salesforce 1건(Channel `Slack`, [증거](evidence/slack-workflow-run.json)) |
 | Workflow Builder의 Salesforce 커넥터 | 샌드박스에서 승인(사용자 승인), Salesforce 계정 연결 완료(사용자 로그인) |
 | Flow의 Slack 메시지 액션 | 미설정(Salesforce Slack 앱 설치 필요) |
-| Employee Agent의 Slack 배포 | Agent 버전 3(Slack 연결) 활성화, 관리자에게 `GTM_Agent_Employee` 할당, 샌드박스에서 승인·워크스페이스 추가 완료. Slack에서의 호출은 **막힘**: Agent 프로필이 `Access restricted`. 처음에는 사용자 인증이 `Authentication failed`(같은 이메일의 Salesforce 사용자 3명)였고, 직접 재로그인해 `Authenticated`가 된 뒤에도 제한이 남음. 권한 세트를 다시 할당하고 약 12분 뒤에도 같음. `Slack` 연결 앱을 설치한 뒤에도 같음(설치 직후와 약 8분 뒤). 원인 미확인 |
+| Employee Agent의 Slack 배포 | Agent 버전 3(Slack 연결) 활성화, `GTM_Agent_Employee` 할당, 샌드박스에서 승인·워크스페이스 추가. 처음에는 `Access restricted`로 막혔고(재로그인, 권한 세트 재할당, `Slack` 연결 앱 설치 직후에도 같음), 같은 날 이후 확인 때는 사라져 채널 호출에 성공. 원인 미확인. 응답은 보낸 사람에게만 보임 |
 
 현재 Slack의 org 연결은 관리자 화면의 `Salesforce organizations`에서 시작하고 Salesforce의 `Slack 연결 관리`에서 승인한다. 순서는 설정 시점에 공식 문서로 다시 확인한다.
 

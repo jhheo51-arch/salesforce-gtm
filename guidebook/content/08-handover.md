@@ -66,6 +66,6 @@ node scripts/kpi.mjs -o gtm-dev
 
 - [x] 인수 결과표
 - [ ] A17 Slack 챌린지 (제출 경로만 확인)
-- [ ] A19 Slack의 Agent (배포까지 확인)
+- [ ] A19 Slack의 Agent (답변·거절 확인, 권한 없는 사용자는 남음)
 - [ ] 운영자가 직접 Runbook 수행 (A15)
 - [ ] CI 원격 실행 (push 후)

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-28",
+  "environment": "Slack developer sandbox (synthetic data only)",
+  "workflow": "GTM Weekly Announce (scheduled trigger -> Send a message to a channel)",
+  "schedule": "first run 2026-12-28 22:30 KST, weekly on Mondays; no end date, unpublish after four weeks",
+  "channel": "#ai-learning-challenge (private, 1 member)",
+  "observed": {
+    "postedAt": "22:30 KST",
+    "postedBy": "GTM Weekly Announce (WORKFLOW)",
+    "content": "synthetic-data notice, mission keys GTM-W1 to GTM-W4 with topics, submission instructions, GTM Mission Submit link",
+    "formatting": "line breaks were collapsed into one paragraph"
+  },
+  "salesforceFlow": "not used: the org listed no Send Message to a Slack Channel flow action; cause not identified",
+  "issueFound": "GTM Mission Submit, Run a Flow step shows \"Connect your external account to fix this step\"",
+  "notVerified": [
+    "the second weekly run",
+    "help resolution (Help_Resolved) and Feedback from Slack",
+    "completion message back to Slack",
+    "a second Salesforce user as participant"
+  ],
+  "reconnectAttempt": {
+    "date": "2026-12-28",
+    "salesforceLogin": "Success (LoginHistory application Slack); Slack showed the account as connected",
+    "afterwards": [
+      "two runs from the channel produced a workflow error notification (the message text of the first: problem with the account used to configure the step)",
+      "saving the account settings cleared the error inside the step dialog, with input mappings unchanged",
+      "the workflow did not republish (still shows the earlier publish time) and the editor kept the error"
+    ],
+    "slackRecordsAfter": 1,
+    "cause": "not identified"
+  },
+  "issueResolved": {
+    "date": "2026-12-28",
+    "action": "deleted the Run a Flow step, added it again with the same flow and input mappings, published",
+    "workflowLink": "unchanged",
+    "readback": {
+      "record": "LS-0002",
+      "mission": "GTM-W3",
+      "type": "Help_Request",
+      "status": "Help_Open",
+      "channel": "Slack",
+      "createdDateUtc": "2026-12-28T13:51:18Z"
+    }
+  }
+}

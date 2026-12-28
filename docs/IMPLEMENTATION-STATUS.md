@@ -1,6 +1,6 @@
 # 구현 및 검증 현황
 
-최종 확인일: 2026-12-28 · 대상: 기존 Developer Edition(로그인 정보는 기록하지 않음) · 소스: `feat/gtm-poc-implementation` 작업 트리(기준 커밋 `2eb875b`, 미커밋)
+최종 확인일: 2026-12-28 · 대상: 기존 Developer Edition(로그인 정보는 기록하지 않음) · 소스: `main`
 
 ## 요약
 

@@ -28,7 +28,7 @@ A01–A20 상태를 있는 그대로 발표하고 운영자에게 배포·롤백
 2. CSV 유입과 G02/G03/G06 시연
 3. Task·출처 확인
 4. Discovery → Requirement → 증거
-5. Slack 미션 제출 → Salesforce 기록 (공지·도움 요청 왕복은 미실행)
+5. Slack 미션 제출 → Salesforce 기록 (공지 첫 발송·도움 요청→해결·완료 회신 확인, 2회차 공지는 남음)
 6. KPI 재계산과 제한 발표
 
 ## Claude 실행 프롬프트
@@ -68,4 +68,4 @@ node scripts/kpi.mjs -o gtm-dev
 - [ ] A17 Slack 챌린지 (제출·도움 요청·해결·피드백·완료 회신 확인, 2회차 공지 남음)
 - [ ] A19 Slack의 Agent (답변·거절 확인, 권한 없는 사용자는 남음)
 - [ ] 운영자가 직접 Runbook 수행 (A15)
-- [ ] CI 원격 실행 (push 후)
+- [x] CI 원격 실행

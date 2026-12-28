@@ -42,5 +42,21 @@
     "agentProfile": "still Access restricted after about 12 minutes",
     "messagesSentToAgent": 0,
     "cause": "not identified"
+  },
+  "connectedAppInstall": {
+    "date": "2026-12-28",
+    "action": "Installed the Slack connected app from Connected Apps OAuth Usage",
+    "policyAfterInstall": "All users may self-authorize",
+    "agentProfile": "still Access restricted, immediately and about 8 minutes later",
+    "openObservation": "Slack Salesforce organizations list shows Installed Agents 0 although the agent is installed in the workspace",
+    "agentActiveVersion": 3,
+    "userHasAgentforceDefaultLicense": true,
+    "cause": "not identified"
+  },
+  "afterSignInFollowingAppInstall": {
+    "date": "2026-12-28",
+    "slackAdminUsersTab": "Authenticated",
+    "agentProfile": "still Access restricted",
+    "cause": "not identified"
   }
 }

@@ -1,0 +1,25 @@
+# Salesforce auth and local tooling state
+.sf/
+.sfdx/
+.localdevserver/
+*.log
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+
+# Node/build output
+node_modules/
+coverage/
+dist/
+build/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

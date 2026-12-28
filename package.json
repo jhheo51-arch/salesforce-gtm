@@ -1,0 +1,8 @@
+{
+  "name": "salesforce-gtm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:contract": "node --test tests/local-contract.test.mjs"
+  }
+}

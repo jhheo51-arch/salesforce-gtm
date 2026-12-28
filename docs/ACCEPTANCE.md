@@ -24,7 +24,7 @@ PRD 요구사항은 `FR-xx` ID와 연결한다. 모든 시스템 레코드·사�
 | A16 | 반복 마케팅 작업 자동화 | 합성 이벤트의 검증, Campaign Member 상태 갱신, 후속 Task 생성이 Flow/Apex 규칙으로 실행되고 예외는 사람 검토로 빠진다. | PASS: record-triggered Flow가 검증·Campaign Member·Task 처리, 예외는 사람 검토 |
 | A17 | Ohana Slack 러닝 챌린지 | 4주 미션 공지·제출·도움 요청·완료/피드백이 실제 Slack workspace에서 자동화되고 Salesforce에서 상태를 추적한다. | PARTIAL: Slack 샌드박스에서 양식 제출→Flow→Salesforce 1건(Channel Slack), 같은 제출 재실행에도 1건. Workflow Builder 예약 공지 첫 발송 확인(2회차 미확인). 제출 양식 연결 오류를 단계 재생성으로 해결한 뒤 Slack 도움 요청 1건(Help_Open). 도움 해결·피드백·완료 회신은 미실행 |
 | A18 | Agentforce AI workflow와 enablement | 승인 입력→근거→초안→사람 검토→피드백 흐름이 실제 Agentforce로 동작하고 사용자가 AI 제한/수동 절차를 설명한다. | PARTIAL: 실제 Agentforce 생성까지 확인. 사람 승인·피드백과 사용자의 수동 절차 설명 대기 |
-| A19 | Agentforce in Slack | 승인된 Slack 테스트 채널에서 직원 Agentforce Agent를 호출하고 허용된 답변/Flow만 실행하며 Salesforce 권한을 따른다. | PARTIAL: Agent를 Slack 샌드박스에 배포(승인·워크스페이스 추가). 사용자 인증 뒤에도 Slack의 `Access restricted`로 호출하지 못함(원인 미확인). 허용·거부 응답, 권한 없는 사용자 확인은 미실행 |
+| A19 | Agentforce in Slack | 승인된 Slack 테스트 채널에서 직원 Agentforce Agent를 호출하고 허용된 답변/Flow만 실행하며 Salesforce 권한을 따른다. | PARTIAL: 비공개 테스트 채널에서 호출해 Playbook 답변, 발송 요청 거절, 확인 후 제출을 확인(중복 요청은 "이미 접수"로 3건 유지, 새 요청은 `Help_Open` 1건 생성, Channel `Agent`). 권한 없는 사용자 확인은 미실행. 앞선 `Access restricted`는 이후 사라짐(원인 미확인). [증거](evidence/slack-agent-invocation.json) |
 | A20 | Workshop guidebook | 한국어 정적 사이트가 로컬 build/preview되고, 실습 0–8이 각 acceptance ID·선행 조건·Claude prompt·검수/readback·복구와 연결된다. | PASS: 로컬 build/preview, 링크·차시·acceptance 검사 테스트, 브라우저에서 검색·모바일·키보드 확인 |
 
 ## 현재 Salesforce runtime evidence

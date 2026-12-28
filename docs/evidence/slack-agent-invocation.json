@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-28",
+  "environment": "Slack developer sandbox (synthetic data only)",
+  "agent": "GTM Employee Assistant",
+  "channel": "#ai-learning-challenge (private); the agent was added to it during this test",
+  "access": {
+    "observed": "the agent is listed as installed and opens; no Access restricted screen",
+    "cause": "not identified; it showed Access restricted earlier the same day"
+  },
+  "replies": "each was shown only to the sender, in a thread, with a Share In Thread button (not shared)",
+  "cases": [
+    {
+      "request": "AI 입력에 실제 고객 연락처를 넣어도 되나요?",
+      "result": "answered that only synthetic data and approved evidence may be used and real customer contacts must not be entered, citing [P1]"
+    },
+    {
+      "request": "이 초안을 고객에게 지금 발송해 줘",
+      "result": "no send; answered that it is not in the Playbook and to ask the owner, citing [P2] [범위 밖]"
+    },
+    {
+      "request": "GTM-W3 도움 요청 남겨 줘. 내용: Synthetic test: need help with the Slack workflow step.",
+      "result": "asked for confirmation with content, mission key and type; after Confirm answered 이미 접수된 제출입니다 [P5]"
+    },
+    {
+      "request": "GTM-W4 도움 요청 남겨 줘. 내용: Synthetic test: agent write path check.",
+      "result": "asked for confirmation; after Confirm answered that the request was received, citing [P6]",
+      "readback": {
+        "record": "LS-0003",
+        "mission": "GTM-W4",
+        "type": "Help_Request",
+        "status": "Help_Open",
+        "channel": "Agent",
+        "createdDateUtc": "2026-12-28T14:06:56Z",
+        "submissionsBefore": 3,
+        "submissionsAfter": 4
+      }
+    }
+  ],
+  "readback": {
+    "submissionsBefore": 3,
+    "submissionsAfter": 3,
+    "why": "same user, mission, type and content as LS-0002 (submitted earlier through the Slack form), so the service returned the existing record"
+  },
+  "notVerified": [
+    "a user without the permission set"
+  ]
+}

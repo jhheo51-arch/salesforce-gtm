@@ -13,7 +13,8 @@ checked: 2026-12-28
 
 - (확인됨, Salesforce) `GTM_Employee_Assistant` 활성, 답변·거절·확인 후 기록
 - (확인됨) Slack 샌드박스 배포
-- (대기) Slack에서 @mention 호출
+- (확인됨) Slack 채널 @mention 호출: 답변, 거절, 확인 후 1건 기록
+- (대기) 권한 없는 사용자 확인
 
 ## 사전 조건
 
@@ -55,7 +56,7 @@ Salesforce preview 대화는 [기록](repo:docs/evidence/agent-conversations.jso
 
 ## 기대 결과와 증거
 
-Salesforce 안의 실행만 확인. [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A19.
+Salesforce preview와 Slack 채널에서 답변·거절·확인 후 1건 기록을 확인. 권한 없는 사용자 확인은 남음. [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A19.
 
 ## 문제 해결/복구
 
@@ -65,6 +66,6 @@ Slack에 Agent가 보이지 않으면 배포 연결, 사용자 권한 세트, �
 
 - [x] Salesforce에서 허용·거절·확인 후 기록
 - [x] Slack 배포
-- [ ] Slack 호출
+- [x] Slack 호출
 - [!] 권한 없는 사용자 거부 (별도 사용자 필요)
 - [x] 7차시는 Slack 없이 진행 가능

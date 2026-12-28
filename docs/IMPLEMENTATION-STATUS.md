@@ -8,8 +8,8 @@
 
 | 상태 | 범위 |
 |---|---|
-| VERIFIED | GTM 데이터 모델·권한 세트, 등록 처리 Flow/Apex, Agentforce 초안 생성, 두 Agent의 Salesforce 안 실행, Discovery/Requirement 레코드, 가이드북 로컬 build, Slack 양식 제출 → Salesforce 기록·중복 차단 |
-| PARTIAL | 사람의 초안 검토, 별도 라이선스 사용자 권한, 일부 KPI 대조, CI/롤백, 교육·이관, Slack 러닝 챌린지(제출·도움 요청·주간 공지 첫 발송까지) |
+| VERIFIED | GTM 데이터 모델·권한 세트, 등록 처리 Flow/Apex, Agentforce 초안 생성, 두 Agent의 Salesforce 안 실행, Discovery/Requirement 레코드, 가이드북 로컬 build, Slack 양식 제출 → Salesforce 기록·중복 차단, 도움 해결·완료 DM |
+| PARTIAL | 사람의 초안 검토, 별도 라이선스 사용자 권한, 일부 KPI 대조, CI/롤백, 교육·이관, Slack 러닝 챌린지(2회차 공지·관리자 외 사용자 남음) |
 | 미실행 | Slack Agent의 권한 없는 사용자 확인, Salesforce Flow의 Slack 메시지 액션, 2회차 주간 공지 |
 | 만들지 않음 | 대시보드·보고서, 검토 외 LWC, 외부 mock 서버(REST 계약과 mock source로 대체) |
 

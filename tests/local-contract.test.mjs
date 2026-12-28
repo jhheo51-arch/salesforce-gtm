@@ -110,3 +110,17 @@ test('workshop guidebook specification is required and maps to PRD/acceptance', 
   assert.match(guidebook, /Bypass \(trust all\)/);
   assert.match(claude, /Build the Korean workshop-style guidebook site/);
 });
+
+test('acceptance counts quoted in documents match the acceptance table', async () => {
+  const acceptance = await readProjectFile('docs/ACCEPTANCE.md');
+  const statuses = [...acceptance.matchAll(/^\| A\d\d \|.*\| (PASS|PARTIAL|BLOCKED)[:\s]/gm)].map((m) => m[1]);
+  assert.equal(statuses.length, 20);
+  const count = (name) => statuses.filter((s) => s === name).length;
+  for (const path of ['README.md', 'docs/ACCEPTANCE.md', 'docs/IMPLEMENTATION-STATUS.md']) {
+    const quoted = [...(await readProjectFile(path)).matchAll(/PASS (\d+)\D{1,4}PARTIAL (\d+)\D{1,4}BLOCKED (\d+)/g)];
+    assert.ok(quoted.length > 0, `${path} quotes no counts`);
+    for (const [, pass, partial, blocked] of quoted) {
+      assert.deepEqual([+pass, +partial, +blocked], [count('PASS'), count('PARTIAL'), count('BLOCKED')], path);
+    }
+  }
+});

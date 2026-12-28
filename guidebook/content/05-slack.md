@@ -7,7 +7,7 @@ checked: 2026-12-28
 ---
 ## 무엇을 배우나
 
-미션 공지 → 제출·도움 요청 → Salesforce 기록 → 완료 공유의 왕복을 만든다. 참조 구현은 주간 공지 첫 발송, 제출과 도움 요청의 Salesforce 기록을 확인했고, 피드백 기록까지 확인했고, Slack에서의 도움 해결과 완료 공유가 남았다.
+미션 공지 → 제출·도움 요청 → Salesforce 기록 → 완료 공유의 왕복을 만든다. 참조 구현은 주간 공지 첫 발송, 제출·도움 요청·도움 해결·피드백의 Salesforce 기록과 완료 제출의 DM 회신을 확인했다. 2회차 공지 확인이 남았다.
 
 ## 완료 결과
 
@@ -36,6 +36,8 @@ checked: 2026-12-28
 2. Workflow Builder 폼: 미션 키, 유형, 내용
 3. 폼 단계에서 `GTM_Submit_Mission` 실행(요청 키는 비움, channel=Slack)
 4. Workflow Builder 예약 실행으로 주간 공지 발송
+5. 제출 워크플로의 `Run a Flow` 뒤에 결과를 제출자에게 DM으로 보내는 단계 추가
+6. 도움 해결 워크플로: 제출 번호·답변 양식 → `GTM_Resolve_Help` → 결과를 테스트 채널에 게시
 
 ## Claude 실행 프롬프트
 
@@ -68,8 +70,10 @@ SELECT Mission__r.Mission_Key__c, Type__c, Channel__c, Request_Key__c FROM GTM_L
 ## 완료 체크리스트
 
 - [x] Slack 연결
-- [!] 공지→응답→추적 왕복
+- [x] 공지→응답→추적 왕복 (1회차)
+- [ ] 2회차 주간 공지 확인
 - [x] Salesforce 수신 Flow와 Apex 테스트
 - [x] 도움 요청을 Slack에서 확인
 - [x] 피드백을 Slack에서 확인
-- [ ] 도움 해결을 Slack에서 확인
+- [x] 도움 해결을 Slack에서 확인
+- [x] 완료 제출의 DM 회신 확인

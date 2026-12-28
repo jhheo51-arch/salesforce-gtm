@@ -23,7 +23,7 @@
 
 - 확인됨: GTM 객체·권한, 등록 처리, Agentforce 초안 생성과 두 Agent(Salesforce 안), Discovery/Requirement, 한국어 가이드북(`guidebook/`)
 - 일부 확인: Slack 개발자 샌드박스 연결, Workflow Builder 미션 제출 → Salesforce 기록(재실행에도 1건)
-- 미실행: Slack Agent의 권한 없는 사용자 확인, Slack에서의 도움 해결·완료 회신·2회차 주간 공지 — [`docs/SLACK-SETUP.md`](docs/SLACK-SETUP.md)
+- 미실행: Slack Agent의 권한 없는 사용자 확인, 2회차 주간 공지 — [`docs/SLACK-SETUP.md`](docs/SLACK-SETUP.md)
 - 남은 사람 작업: AI 초안 검토, UAT, 별도 사용자 권한 확인
 
 ## 실행 방법

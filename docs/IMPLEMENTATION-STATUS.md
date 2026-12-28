@@ -10,7 +10,7 @@
 |---|---|
 | VERIFIED | GTM 데이터 모델·권한 세트, 등록 처리 Flow/Apex, Agentforce 초안 생성, 두 Agent의 Salesforce 안 실행, Discovery/Requirement 레코드, 가이드북 로컬 build, Slack 양식 제출 → Salesforce 기록·중복 차단 |
 | PARTIAL | 사람의 초안 검토, 별도 라이선스 사용자 권한, 일부 KPI 대조, CI/롤백, 교육·이관, Slack 러닝 챌린지(제출·도움 요청·주간 공지 첫 발송까지) |
-| 미실행 | Slack Agent의 권한 없는 사용자 확인, Salesforce Flow의 Slack 메시지 액션, Slack에서의 도움 해결·피드백 |
+| 미실행 | Slack Agent의 권한 없는 사용자 확인, Salesforce Flow의 Slack 메시지 액션, 2회차 주간 공지 |
 | 만들지 않음 | 대시보드·보고서, 검토 외 LWC, 외부 mock 서버(REST 계약과 mock source로 대체) |
 
 ## 조직 점검
@@ -45,7 +45,7 @@
 
 | 항목 | 조건 |
 |---|---|
-| A17 남은 부분 | Slack에서 도움 해결(`GTM_Resolve_Help`를 부르는 워크플로), 완료 회신, 2회차 공지 → [SLACK-SETUP.md](SLACK-SETUP.md) |
+| A17 남은 부분 | 2회차 주간 공지 확인, 연결 관리자 외 사용자의 제출 → [SLACK-SETUP.md](SLACK-SETUP.md) |
 | A19 남은 부분 | 권한 없는 사용자 1명 ([호출 증거](evidence/slack-agent-invocation.json)) |
 
 ## 사람이 해야 남는 일

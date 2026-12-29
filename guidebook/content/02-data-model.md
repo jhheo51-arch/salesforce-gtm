@@ -31,6 +31,8 @@ checked: 2026-12-28
 2. 배포(아래 명령)
 3. `sf org assign permset -o gtm-dev -n GTM_Admin -n GTM_Admin_CRM`
 
+Windows에서 생성 스크립트를 돌린 뒤 `git status`에 많은 파일이 수정됨으로 보일 수 있다. 줄바꿈 차이라 `git diff --ignore-space-at-eol`에는 내용 변화가 없어야 한다.
+
 ```powershell
 sf project deploy start -o gtm-dev -x manifest/package.xml -l RunSpecifiedTests -t GTM_RegistrationServiceTest -t GTM_DraftServiceTest -t GTM_ReviewServiceTest -t GTM_MissionServiceTest -t GTM_MetricsAccessTest -t CampaignPilotRoutingTest -t GTM_HelpServiceTest
 ```

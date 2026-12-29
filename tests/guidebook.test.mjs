@@ -102,3 +102,12 @@ test('documented deploy commands run every GTM test class', async () => {
     for (const name of tests) assert.ok(command.includes(`-t ${name}`), `${path} is missing -t ${name}`);
   }
 });
+
+test('preparation steps work on a fresh clone', async () => {
+  const { readFile: read } = await import('node:fs/promises');
+  const text = await read(new URL('../guidebook/content/preparation.md', import.meta.url), 'utf8');
+  assert.match(text, /^cd salesforce-gtm\r?$/m);
+  // dist는 Git에 없으므로 빌드 없이 serve만 실행하면 404가 난다.
+  assert.doesNotMatch(text, /^node guidebook\/serve\.mjs/m);
+  assert.match(text, /^npm run guidebook:preview\r?$/m);
+});

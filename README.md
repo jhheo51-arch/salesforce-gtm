@@ -13,13 +13,13 @@
 
 **[▶ 워크숍 시작하기](guidebook/content/index.md)** · 처음이면 [준비](guidebook/content/preparation.md)와 [용어 설명](guidebook/content/glossary.md)부터 읽으세요.
 
-| 순서 | 차시 |
+| 단계 | 차시 |
 |---|---|
 | 시작 | [개요](guidebook/content/index.md) · [준비](guidebook/content/preparation.md) · [용어 설명](guidebook/content/glossary.md) |
-| 1주 | [0. 워크숍 개요](guidebook/content/00-overview.md) · [1. 환경](guidebook/content/01-environment.md) · [2. 데이터 모델](guidebook/content/02-data-model.md) |
-| 2주 | [3. Flow/Apex](guidebook/content/03-flow-apex.md) · [4. Agentforce 초안](guidebook/content/04-agentforce.md) |
-| 3주 | [5. Slack 자동화](guidebook/content/05-slack.md) · [6. 직원 Agent](guidebook/content/06-employee-agent.md) |
-| 4주 | [7. PreSales](guidebook/content/07-presales.md) · [8. 시연과 인계](guidebook/content/08-handover.md) |
+| 1단계 | [0. 워크숍 개요](guidebook/content/00-overview.md) · [1. 환경](guidebook/content/01-environment.md) · [2. 데이터 모델](guidebook/content/02-data-model.md) |
+| 2단계 | [3. Flow/Apex](guidebook/content/03-flow-apex.md) · [4. Agentforce 초안](guidebook/content/04-agentforce.md) |
+| 3단계 | [5. Slack 자동화](guidebook/content/05-slack.md) · [6. 직원 Agent](guidebook/content/06-employee-agent.md) |
+| 4단계 | [7. PreSales](guidebook/content/07-presales.md) · [8. 시연과 인계](guidebook/content/08-handover.md) |
 | 참고 | [검증·운영 인계](guidebook/content/handover.md) · [문제 해결](guidebook/content/troubleshooting.md) |
 
 검색과 코드 복사 버튼이 있는 사이트로 보려면 저장소를 받은 뒤 `npm run guidebook:preview`를 실행합니다.
@@ -33,7 +33,7 @@
 | 직무에서 요구하는 일 | 이 저장소의 근거 | 아직 못 한 것 |
 |---|---|---|
 | AI 도구 평가 | [안전 게이트 평가셋 12건](docs/evidence/gold-set-result.json) | 문안 품질의 사람 평가 |
-| 교육(Enablement) 설계 | [차시형 가이드북](guidebook/content/index.md), [4주 챌린지](docs/ENABLEMENT-PLAYBOOK.md) | 실제 참여자 대상 진행 |
+| 교육(Enablement) 설계 | [차시형 가이드북](guidebook/content/index.md), [러닝 챌린지](docs/ENABLEMENT-PLAYBOOK.md) | 실제 참여자 대상 진행 |
 | Slack Workflow Builder·Salesforce Flow | [Slack 설정과 실행 증거](docs/SLACK-SETUP.md) | 여러 사용자 환경 |
 | 반복 업무 자동화 | [등록 처리 Flow/Apex](docs/IMPLEMENTATION-STATUS.md), 합성 10건 실행 | 운영 데이터 |
 | 사용·생산성 측정 | [KPI 정의](docs/METRICS.md), 4개 지표 재계산 일치 | 기준선이 없어 시간 절감은 측정하지 않음 |
@@ -108,7 +108,7 @@ AI의 경계는 분명합니다. Agentforce는 승인된 근거로 **초안만**
 | [7. PreSales Discovery와 제안](guidebook/content/07-presales.md) | 요구사항 추적과 데모 | `IN PROGRESS` |
 | [8. E2E 시연과 인계](guidebook/content/08-handover.md) | 인수 결과와 Runbook | `IN PROGRESS` |
 
-4주 러닝 챌린지로 묶으면 1주(차시 1–2) 안전한 조직과 AI 입력 경계, 2주(3–4) 자동화와 초안 검토, 3주(5–6) Slack과 직원 Agent, 4주(7–8) PreSales 캡스톤과 회고입니다. 참여는 자발적이며 인사평가와 분리합니다.
+러닝 챌린지로 묶으면 1단계(차시 1–2) 안전한 조직과 AI 입력 경계, 2단계(3–4) 자동화와 초안 검토, 3단계(5–6) Slack과 직원 Agent, 4단계(7–8) PreSales 캡스톤과 회고입니다. 참여는 자발적이며 인사평가와 분리합니다.
 
 각 차시는 `무엇을 배우나 → 사전 조건 → 안전 경계 → 따라 하기 → Claude 실행 프롬프트 → 검증 → 문제 해결` 순서이고, 프롬프트는 바로 복사해 쓸 수 있습니다.
 
@@ -164,7 +164,7 @@ Aurora Owners 360은 자동차 CX/VOC, VoC Lens는 VOC 분석, CRM-LOOP는 캠�
 | [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | 배포·시연·오류 대응·롤백 |
 | [`docs/METRICS.md`](docs/METRICS.md), [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) | KPI 정의, 요구사항 추적 |
 | [`docs/DATA-DICTIONARY.md`](docs/DATA-DICTIONARY.md) | 필드와 접근 매트릭스 |
-| [`docs/ENABLEMENT-PLAYBOOK.md`](docs/ENABLEMENT-PLAYBOOK.md) | AI workflow, 4주 Ohana 러닝 챌린지, 반복 마케팅 자동화·교육 가이드 |
+| [`docs/ENABLEMENT-PLAYBOOK.md`](docs/ENABLEMENT-PLAYBOOK.md) | AI workflow, 4단계 Ohana 러닝 챌린지, 반복 마케팅 자동화·교육 가이드 |
 | [`docs/AGENTFORCE-SLACK-IMPLEMENTATION.md`](docs/AGENTFORCE-SLACK-IMPLEMENTATION.md) | Agentforce 구성, Slack 연결, E2E 시연·권한·안전 인수 기준 |
 | [`docs/PRESALES-DEMO.md`](docs/PRESALES-DEMO.md) | Discovery부터 데모·제안까지 시나리오 |
 

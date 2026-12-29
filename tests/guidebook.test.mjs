@@ -139,3 +139,9 @@ test('the workshop is readable straight from GitHub and linked at the top of the
   assert.match(top, /## 워크숍 바로가기/);
   for (const f of sources) assert.ok(top.includes(`(guidebook/content/${f})`), `README shortcut: ${f}`);
 });
+
+test('the workshop is labelled by steps, not weeks', () => {
+  for (const path of ['README.md', 'guidebook/content/index.md']) {
+    assert.doesNotMatch(readFileSync(new URL(path, root), 'utf8'), /[1-4]주|주차/, path);
+  }
+});

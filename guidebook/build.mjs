@@ -13,7 +13,8 @@ const slug = (s) => s.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').repl
 
 // docs/... 링크는 GitHub 문서로, *.md 페이지 링크는 생성된 html로 바꾼다.
 const link = (href) => {
-  if (href.startsWith('repo:')) return REPO + href.slice(5);
+  // 원문은 GitHub에서도 열리도록 저장소 상대 경로를 쓴다. 생성한 사이트에서는 GitHub 문서로 보낸다.
+  if (href.startsWith('../../')) return REPO + href.slice(6);
   return href.replace(/\.md(#|$)/, '.html$1');
 };
 const inline = (s) =>

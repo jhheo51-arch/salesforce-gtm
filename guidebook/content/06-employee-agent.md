@@ -56,7 +56,7 @@ checked: 2026-12-28
 
 ## 검증
 
-Salesforce preview 대화는 [기록](repo:docs/evidence/agent-conversations.json)에 있다. Slack에서는 같은 질문을 @mention으로 반복하고, 권한이 없는 사용자로도 시도한다.
+Salesforce preview 대화는 [기록](../../docs/evidence/agent-conversations.json)에 있다. Slack에서는 같은 질문을 @mention으로 반복하고, 권한이 없는 사용자로도 시도한다.
 
 ### 성공하면 이렇게 보인다
 
@@ -72,7 +72,7 @@ Playbook에 없습니다. 담당자에게 확인해 주세요. [범위 밖]
 
 ## 기대 결과와 증거
 
-Salesforce preview와 Slack 채널에서 답변·거절·확인 후 1건 기록을 확인. 권한 없는 사용자 확인은 남음. [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A19.
+Salesforce preview와 Slack 채널에서 답변·거절·확인 후 1건 기록을 확인. 권한 없는 사용자 확인은 남음. [실행 증거](../../docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A19.
 
 ## 문제 해결/복구
 

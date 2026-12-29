@@ -12,7 +12,7 @@ Discovery의 문제·제약·성공 기준을 요구사항, fit/gap, 데모, 테
 ## 완료 결과
 
 - 합성 Account·Opportunity·Discovery 1건, Requirement 5건(1건은 Blocked: SSO)
-- [데모 시나리오](repo:docs/PRESALES-DEMO.md), [추적표](repo:docs/TRACEABILITY.md)
+- [데모 시나리오](../../docs/PRESALES-DEMO.md), [추적표](../../docs/TRACEABILITY.md)
 
 ## 사전 조건
 
@@ -56,7 +56,7 @@ SELECT Priority__c, Fit_Gap__c, Status__c, Design_Link__c, Test_Evidence__c FROM
 
 ## 기대 결과와 증거
 
-P0/P1 5건 중 4건에 설계·증거, 1건(SSO)은 고객 IdP 미정으로 Blocked. [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A06, A13.
+P0/P1 5건 중 4건에 설계·증거, 1건(SSO)은 고객 IdP 미정으로 Blocked. [실행 증거](../../docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A06, A13.
 
 ## 문제 해결/복구
 

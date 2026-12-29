@@ -9,6 +9,21 @@
 
 [1분 요약](#1분-요약) · [완성 화면](#완성-화면) · [문제를 어떻게 풀었나](#문제를-어떻게-풀었나) · [커리큘럼](#커리큘럼) · [시작하기](#시작하기) · [확인한 것과 남은 것](#확인한-것과-남은-것)
 
+## 워크숍 바로가기
+
+**[▶ 워크숍 시작하기](guidebook/content/index.md)** · 처음이면 [준비](guidebook/content/preparation.md)와 [용어 설명](guidebook/content/glossary.md)부터 읽으세요.
+
+| 순서 | 차시 |
+|---|---|
+| 시작 | [개요](guidebook/content/index.md) · [준비](guidebook/content/preparation.md) · [용어 설명](guidebook/content/glossary.md) |
+| 1주 | [0. 워크숍 개요](guidebook/content/00-overview.md) · [1. 환경](guidebook/content/01-environment.md) · [2. 데이터 모델](guidebook/content/02-data-model.md) |
+| 2주 | [3. Flow/Apex](guidebook/content/03-flow-apex.md) · [4. Agentforce 초안](guidebook/content/04-agentforce.md) |
+| 3주 | [5. Slack 자동화](guidebook/content/05-slack.md) · [6. 직원 Agent](guidebook/content/06-employee-agent.md) |
+| 4주 | [7. PreSales](guidebook/content/07-presales.md) · [8. 시연과 인계](guidebook/content/08-handover.md) |
+| 참고 | [검증·운영 인계](guidebook/content/handover.md) · [문제 해결](guidebook/content/troubleshooting.md) |
+
+검색과 코드 복사 버튼이 있는 사이트로 보려면 저장소를 받은 뒤 `npm run guidebook:preview`를 실행합니다.
+
 ## 1분 요약
 
 - **문제:** 마케팅에서 모은 관심 고객이 영업·프리세일즈로 넘어갈 때 동의·중복 확인과 후속 조치가 끊기고, 새 AI 도구는 교육 없이는 정착하지 않습니다.

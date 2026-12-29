@@ -12,7 +12,7 @@ CSV/mock API 유입을 동의·필수값·중복·지원 분기로 처리하고 
 ## 완료 결과
 
 - Flow `GTM_Registration_Intake`(Received 건 처리), Apex `GTM_RegistrationService`, REST `/gtm/registrations`
-- 합성 입력 [registrations.csv](repo:data/synthetic/registrations.csv)
+- 합성 입력 [registrations.csv](../../data/synthetic/registrations.csv)
 - Campaign Member(Registered/Attended), 다음 영업일 기한 Task
 
 ## 사전 조건
@@ -82,7 +82,7 @@ MATCH    requirement_trace service [ 4, 5 ] soql [ 4, 5 ]
 
 ## 기대 결과와 증거
 
-골든 G01–G10의 실제 상태·사유 일치, 입력 10 = 성공 3 + 격리 2 + 검토 5, [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A02, A03, A04, A05, A09, A11, A12, A16.
+골든 G01–G10의 실제 상태·사유 일치, 입력 10 = 성공 3 + 격리 2 + 검토 5, [실행 증거](../../docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A02, A03, A04, A05, A09, A11, A12, A16.
 
 ## 문제 해결/복구
 

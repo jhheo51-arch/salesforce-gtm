@@ -25,8 +25,8 @@ checked: 2026-12-28
 
 ## 따라 하기
 
-1. [PRD](repo:docs/PRD.md) 2–5장과 G01–G12를 읽는다
-2. [인수 기준](repo:docs/ACCEPTANCE.md)의 A01–A20을 훑는다
+1. [PRD](../../docs/PRD.md) 2–5장과 G01–G12를 읽는다
+2. [인수 기준](../../docs/ACCEPTANCE.md)의 A01–A20을 훑는다
 3. 가설 목록에 검증 방법과 담당 역할을 적는다
 
 ## Claude 실행 프롬프트

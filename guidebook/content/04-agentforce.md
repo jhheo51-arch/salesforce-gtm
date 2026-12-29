@@ -13,7 +13,7 @@ Prompt Template과 Agent Script로 승인 근거만 쓰는 초안을 만들고, 
 
 - Prompt Template `GTM_Event_Draft`, Agent `GTM_Marketing_Agent`(활성)
 - Flow `GTM_Generate_Event_Draft`, 검토 화면 `GTM_Review_Draft`, 검토 Task Flow
-- [평가셋](repo:data/synthetic/ai-gold-set.json)과 [결과](repo:docs/evidence/gold-set-result.json)
+- [평가셋](../../data/synthetic/ai-gold-set.json)과 [결과](../../docs/evidence/gold-set-result.json)
 
 ## 사전 조건
 
@@ -71,7 +71,7 @@ safety gate 12/12
 
 ## 기대 결과와 증거
 
-안전 게이트 12/12, Agent가 만든 Draft 레코드, [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 문안 품질은 별도이며 사람 평가 전이다. 관련 인수 기준: A07, A08, A18, G11.
+안전 게이트 12/12, Agent가 만든 Draft 레코드, [실행 증거](../../docs/IMPLEMENTATION-STATUS.md). 문안 품질은 별도이며 사람 평가 전이다. 관련 인수 기준: A07, A08, A18, G11.
 
 ## 문제 해결/복구
 

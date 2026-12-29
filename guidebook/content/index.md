@@ -33,4 +33,4 @@ order: 0
 
 ## 문서
 
-- [요구사항(PRD)](repo:docs/PRD.md), [인수 기준](repo:docs/ACCEPTANCE.md), [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md)
+- [요구사항(PRD)](../../docs/PRD.md), [인수 기준](../../docs/ACCEPTANCE.md), [실행 증거](../../docs/IMPLEMENTATION-STATUS.md)

@@ -30,7 +30,7 @@ checked: 2026-12-28
 
 ## 따라 하기
 
-아래 값은 참조 구현에 게시된 워크플로를 그대로 옮긴 것이다. 버튼 이름은 2026-12 영문 화면 기준이며, 빈 워크스페이스에서 이 순서를 처음부터 다시 실행해 본 적은 없다. 화면이 다르면 [Slack 설정 안내](repo:docs/SLACK-SETUP.md)와 공식 문서를 확인한다.
+아래 값은 참조 구현에 게시된 워크플로를 그대로 옮긴 것이다. 버튼 이름은 2026-12 영문 화면 기준이며, 빈 워크스페이스에서 이 순서를 처음부터 다시 실행해 본 적은 없다. 화면이 다르면 [Slack 설정 안내](../../docs/SLACK-SETUP.md)와 공식 문서를 확인한다.
 
 ### 0. 먼저 끝낼 것
 
@@ -143,7 +143,7 @@ SELECT Name, Mission__r.Mission_Key__c, Type__c, Status__c, Channel__c FROM GTM_
 
 ## 기대 결과와 증거
 
-참조 구현: 같은 제출 2회 실행에 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). [공지 증거](repo:docs/evidence/slack-weekly-announce.json). [피드백 증거](repo:docs/evidence/slack-help-feedback.json). 관련 인수 기준: A17(PARTIAL).
+참조 구현: 같은 제출 2회 실행에 레코드 1건(Channel `Slack`). [실행 증거](../../docs/evidence/slack-workflow-run.json). [공지 증거](../../docs/evidence/slack-weekly-announce.json). [피드백 증거](../../docs/evidence/slack-help-feedback.json). 관련 인수 기준: A17(PARTIAL).
 
 ## 문제 해결/복구
 

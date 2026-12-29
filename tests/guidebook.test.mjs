@@ -123,3 +123,19 @@ test('a beginner gets install steps, a glossary and a success example in every e
   }
   for (const f of exercises) assert.match(html(f), />성공하면 이렇게 보인다<\/h3>/, f);
 });
+
+test('the workshop is readable straight from GitHub and linked at the top of the README', () => {
+  const content = new URL('guidebook/content/', root);
+  const source = (f) => readFileSync(new URL(f, content), 'utf8');
+  const sources = readdirSync(content).filter((f) => f.endsWith('.md'));
+  for (const f of sources) {
+    for (const [, href] of source(f).matchAll(/\]\(([^)\s#]+)/g)) {
+      if (/^https?:/.test(href)) continue;
+      assert.ok(existsSync(new URL(href, new URL(f, content))), `${f}: ${href} is broken on GitHub`);
+    }
+  }
+  const readme = readFileSync(new URL('README.md', root), 'utf8');
+  const top = readme.slice(0, readme.indexOf('## 1분 요약'));
+  assert.match(top, /## 워크숍 바로가기/);
+  for (const f of sources) assert.ok(top.includes(`(guidebook/content/${f})`), `README shortcut: ${f}`);
+});

@@ -13,7 +13,7 @@ checked: 2026-12-28
 
 - `GTM_Marketing_Brief__c`, `GTM_AI_Review__c`, `GTM_Integration_Run__c`, `GTM_Discovery__c`, `GTM_Requirement__c`, `GTM_Learning_Mission__c`, `GTM_Learning_Submission__c`
 - Lead 필드 8개, 큐 `GTM_Korea_PreSales`, 앱 `GTM Workspace`
-- 권한 세트 4종과 CRM 권한 3종, [데이터 사전](repo:docs/DATA-DICTIONARY.md)
+- 권한 세트 4종과 CRM 권한 3종, [데이터 사전](../../docs/DATA-DICTIONARY.md)
 
 ## 사전 조건
 
@@ -23,7 +23,7 @@ checked: 2026-12-28
 ## 안전 경계
 
 - manifest는 명시적 이름만 사용(와일드카드 금지)
-- rollback: GTM_ 구성 요소만 [destructive 목록](repo:manifest/rollback/destructiveChanges.xml)으로 제거. 데이터 삭제를 동반하므로 실행 전 확인
+- rollback: GTM_ 구성 요소만 [destructive 목록](../../manifest/rollback/destructiveChanges.xml)으로 제거. 데이터 삭제를 동반하므로 실행 전 확인
 
 ## 따라 하기
 
@@ -61,7 +61,7 @@ sf project deploy start -o gtm-dev -x manifest/package.xml -l RunSpecifiedTests 
 
 ## 기대 결과와 증거
 
-manifest 140개 구성 요소 검증 성공, [권한 재조회 CSV](repo:docs/evidence/object-permissions.csv), [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A10.
+manifest 140개 구성 요소 검증 성공, [권한 재조회 CSV](../../docs/evidence/object-permissions.csv), [실행 증거](../../docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A10.
 
 ## 문제 해결/복구
 

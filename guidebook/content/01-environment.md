@@ -61,7 +61,7 @@ EinsteinGPTCopilotPsl               5
 
 ## 기대 결과와 증거
 
-[실행 증거](repo:docs/IMPLEMENTATION-STATUS.md)의 조직 점검 결과. 관련 인수 기준: A10, A14.
+[실행 증거](../../docs/IMPLEMENTATION-STATUS.md)의 조직 점검 결과. 관련 인수 기준: A10, A14.
 
 ## 문제 해결/복구
 

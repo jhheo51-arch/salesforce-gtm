@@ -17,6 +17,6 @@ order: 30
 
 ## 문서
 
-- [운영 Runbook](repo:docs/OPERATIONS.md)
-- [KPI 정의](repo:docs/METRICS.md)
-- [추적표](repo:docs/TRACEABILITY.md)
+- [운영 Runbook](../../docs/OPERATIONS.md)
+- [KPI 정의](../../docs/METRICS.md)
+- [추적표](../../docs/TRACEABILITY.md)

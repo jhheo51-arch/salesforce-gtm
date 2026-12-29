@@ -11,7 +11,7 @@ A01–A20 상태를 있는 그대로 발표하고 운영자에게 배포·롤백
 
 ## 완료 결과
 
-- [운영 Runbook](repo:docs/OPERATIONS.md), [KPI 정의](repo:docs/METRICS.md), 인수 결과표
+- [운영 Runbook](../../docs/OPERATIONS.md), [KPI 정의](../../docs/METRICS.md), 인수 결과표
 
 ## 사전 조건
 
@@ -60,7 +60,7 @@ node scripts/kpi.mjs -o gtm-dev
 
 ## 기대 결과와 증거
 
-[인수 결과](repo:docs/ACCEPTANCE.md)와 [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 대상: A14, A15, A17, A19, A20.
+[인수 결과](../../docs/ACCEPTANCE.md)와 [실행 증거](../../docs/IMPLEMENTATION-STATUS.md). 대상: A14, A15, A17, A19, A20.
 
 ## 문제 해결/복구
 

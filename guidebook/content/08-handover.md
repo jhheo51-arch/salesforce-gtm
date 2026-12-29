@@ -54,6 +54,10 @@ npm test
 node scripts/kpi.mjs -o gtm-dev
 ```
 
+### 성공하면 이렇게 보인다
+
+`npm test`의 실패가 0이고 KPI 네 항목이 `MATCH`다. 발표 표에는 통과하지 못한 항목이 `PARTIAL`로 남아 있다.
+
 ## 기대 결과와 증거
 
 [인수 결과](repo:docs/ACCEPTANCE.md)와 [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 대상: A14, A15, A17, A19, A20.

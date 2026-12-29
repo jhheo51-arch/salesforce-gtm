@@ -58,6 +58,18 @@ checked: 2026-12-28
 
 Salesforce preview 대화는 [기록](repo:docs/evidence/agent-conversations.json)에 있다. Slack에서는 같은 질문을 @mention으로 반복하고, 권한이 없는 사용자로도 시도한다.
 
+### 성공하면 이렇게 보인다
+
+질문에는 근거 표시와 함께 답하고, 범위 밖 요청은 거절한다. 참조 구현의 답변 예시이며 문장은 실행마다 다를 수 있다.
+
+```text
+동의를 거부한 등록 건은 격리 처리됩니다. [P4]
+```
+
+```text
+Playbook에 없습니다. 담당자에게 확인해 주세요. [범위 밖]
+```
+
 ## 기대 결과와 증거
 
 Salesforce preview와 Slack 채널에서 답변·거절·확인 후 1건 기록을 확인. 권한 없는 사용자 확인은 남음. [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A19.

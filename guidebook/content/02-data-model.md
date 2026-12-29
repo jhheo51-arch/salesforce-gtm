@@ -55,6 +55,10 @@ sf project deploy start -o gtm-dev -x manifest/package.xml -l RunSpecifiedTests 
 
 `sf data query -o gtm-dev -q "SELECT Parent.Name, SobjectType, PermissionsCreate, PermissionsEdit FROM ObjectPermissions WHERE Parent.Name LIKE 'GTM%'"` 결과를 데이터 사전 매트릭스와 대조한다.
 
+### 성공하면 이렇게 보인다
+
+배포 결과가 성공이고 테스트 실패가 0이다. 참조 구현은 구성 요소 140/140, 테스트 45/45였다. Setup의 객체 관리자에서 `GTM`으로 검색하면 객체 7개가 보인다.
+
 ## 기대 결과와 증거
 
 manifest 140개 구성 요소 검증 성공, [권한 재조회 CSV](repo:docs/evidence/object-permissions.csv), [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A10.

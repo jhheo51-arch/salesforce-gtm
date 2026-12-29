@@ -50,6 +50,10 @@ Discovery의 문제·제약·성공 기준을 요구사항, fit/gap, 데모, 테
 SELECT Priority__c, Fit_Gap__c, Status__c, Design_Link__c, Test_Evidence__c FROM GTM_Requirement__c ORDER BY Priority__c
 ```
 
+### 성공하면 이렇게 보인다
+
+위 조회에 요구사항 5건이 나온다. 참조 구현은 P0 2건과 P1 1건이 `Verified`, P1 1건이 `Designed`, P1 1건이 `Blocked`(SSO)였다.
+
 ## 기대 결과와 증거
 
 P0/P1 5건 중 4건에 설계·증거, 1건(SSO)은 고객 IdP 미정으로 Blocked. [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A06, A13.

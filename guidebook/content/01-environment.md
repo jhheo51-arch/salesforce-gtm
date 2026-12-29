@@ -49,6 +49,16 @@ checked: 2026-12-28
 
 라이선스 조회에 Einstein/Agentforce 계열 항목이 있고, `EinsteinGpt` 설정이 켜져 있어야 4차시로 갈 수 있다.
 
+### 성공하면 이렇게 보인다
+
+3번 명령의 결과 표에 Agentforce와 Einstein 이름의 줄이 있다. 참조 조직의 일부:
+
+```text
+AgentforceServiceAgentBuilderPsl    10000
+EinsteinGPTPromptTemplatesPsl       5000
+EinsteinGPTCopilotPsl               5
+```
+
 ## 기대 결과와 증거
 
 [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md)의 조직 점검 결과. 관련 인수 기준: A10, A14.

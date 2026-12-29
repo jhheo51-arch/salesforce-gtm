@@ -127,6 +127,20 @@ checked: 2026-12-28
 SELECT Name, Mission__r.Mission_Key__c, Type__c, Status__c, Channel__c FROM GTM_Learning_Submission__c WHERE Channel__c = 'Slack'
 ```
 
+### 성공하면 이렇게 보인다
+
+제출하면 워크플로 이름으로 DM이 온다.
+
+```text
+[GTM PoC] 접수했습니다.
+```
+
+도움 요청을 해결하면 채널에 아래처럼 올라온다. 번호는 내 레코드의 번호다.
+
+```text
+[GTM PoC] LS-0002 도움 요청을 해결 처리했습니다.
+```
+
 ## 기대 결과와 증거
 
 참조 구현: 같은 제출 2회 실행에 레코드 1건(Channel `Slack`). [실행 증거](repo:docs/evidence/slack-workflow-run.json). [공지 증거](repo:docs/evidence/slack-weekly-announce.json). [피드백 증거](repo:docs/evidence/slack-help-feedback.json). 관련 인수 기준: A17(PARTIAL).

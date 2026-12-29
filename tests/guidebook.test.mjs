@@ -111,3 +111,15 @@ test('preparation steps work on a fresh clone', async () => {
   assert.doesNotMatch(text, /^node guidebook\/serve\.mjs/m);
   assert.match(text, /^npm run guidebook:preview\r?$/m);
 });
+
+test('a beginner gets install steps, a glossary and a success example in every exercise', () => {
+  const preparation = html('preparation.html');
+  for (const step of ['OpenJS.NodeJS.LTS', 'Git.Git', '@salesforce/cli', 'developer.salesforce.com/signup', 'sf --version']) {
+    assert.ok(preparation.includes(step), `preparation: ${step}`);
+  }
+  assert.ok(pages.includes('glossary.html'), 'glossary page');
+  for (const term of ['Flow', 'Apex', '권한 세트', 'SOQL', 'Agentforce', 'check-only']) {
+    assert.ok(html('glossary.html').includes(term), `glossary: ${term}`);
+  }
+  for (const f of exercises) assert.match(html(f), />성공하면 이렇게 보인다<\/h3>/, f);
+});

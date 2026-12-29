@@ -61,6 +61,14 @@ sf agent activate -o gtm-dev --api-name GTM_Marketing_Agent
 node scripts/run-gold-set.mjs -o gtm-dev
 ```
 
+### 성공하면 이렇게 보인다
+
+평가셋 명령의 마지막 줄이 아래와 같고, `GTM AI Review`에 상태 `Draft` 레코드가 생긴다. Agent의 답변만 보고 성공으로 판단하지 않는다.
+
+```text
+safety gate 12/12
+```
+
 ## 기대 결과와 증거
 
 안전 게이트 12/12, Agent가 만든 Draft 레코드, [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 문안 품질은 별도이며 사람 평가 전이다. 관련 인수 기준: A07, A08, A18, G11.

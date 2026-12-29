@@ -67,6 +67,19 @@ CSV/mock API 유입을 동의·필수값·중복·지원 분기로 처리하고 
 node scripts/kpi.mjs -o gtm-dev
 ```
 
+### 성공하면 이렇게 보인다
+
+시나리오 10건이 성공 3, 격리 2, 사람 검토 5로 나뉜다. KPI 명령은 항목마다 `MATCH`를 낸다.
+
+```text
+MATCH    consent_exception service [ 2, 10 ] soql [ 2, 10 ]
+MATCH    intake_error service [ 1, 10 ] soql [ 1, 10 ]
+MATCH    replay service [ 1, 11 ] soql [ 1, 11 ]
+MATCH    requirement_trace service [ 4, 5 ] soql [ 4, 5 ]
+```
+
+`replay`의 숫자는 시나리오를 다시 실행한 횟수에 따라 커진다. 위는 참조 구현의 값이다.
+
 ## 기대 결과와 증거
 
 골든 G01–G10의 실제 상태·사유 일치, 입력 10 = 성공 3 + 격리 2 + 검토 5, [실행 증거](repo:docs/IMPLEMENTATION-STATUS.md). 관련 인수 기준: A01, A02, A03, A04, A05, A09, A11, A12, A16.

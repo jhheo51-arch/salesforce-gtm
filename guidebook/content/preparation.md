@@ -20,6 +20,12 @@ order: 1
 git clone https://github.com/jhheo51-arch/salesforce-gtm.git
 ```
 
+이후 모든 명령은 저장소 폴더 안에서 실행한다.
+
+```powershell
+cd salesforce-gtm
+```
+
 ## Agentforce 켜기
 
 Setup의 `Einstein 설정`에서 Einstein을 켜고 `Agentforce 에이전트`를 켠다. 참조 조직은 이미 켜져 있어 이 절차는 실행해 보지 않았다.
@@ -36,8 +42,10 @@ sf org login web --alias gtm-dev
 npm test
 ```
 
+가이드북을 빌드하고 `http://127.0.0.1:4173`에서 연다.
+
 ```powershell
-node guidebook/serve.mjs
+npm run guidebook:preview
 ```
 
 ## 공식 문서 (확인일 2026-12-28, 링크 내용은 바뀔 수 있음)
